@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-type="software" data-radius="soft" data-ground="sand" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دَقّة: لعبة قتال مغربية فابور على Windows | HARIT CH Games</title>
+<meta name="description" content="ستة مقاتلين من الحكايات المغربية فست مدن، من طنجة حتى العيون. حمّل النسخة 1.0 وتلعب بوحدك ولا مع صاحبك على نفس الكلافيي.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دَقّة: لعبة قتال مغربية فابور على Windows">
+<meta property="og:description" content="ستة مقاتلين من الحكايات المغربية فست مدن، من طنجة حتى العيون.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0a0a">
+<!-- <link rel="canonical" href="https://[the site's address once it is published]/"> -->
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..500&family=Noto+Kufi+Arabic:wght@400..600&family=Noto+Sans+Arabic:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0a0a0a; --p-surface: #151515; --p-ink: #efefef; --p-muted: #8c8c8c;
+  --p-accent: #b11226; --p-accent-ink: #ffffff; --p-action: #b11226; --p-action-ink: #ffffff;
+  --p-inv-bg: #efefef; --p-inv-surface: #dcdcdc; --p-inv-ink: #0a0a0a; --p-inv-muted: #565656;
+  --p-inv-accent: #b11226; --p-inv-accent-ink: #ffffff; --p-inv-action: #b11226; --p-inv-action-ink: #ffffff;
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-text: "Epilogue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<!-- The page is in Darija (Arabic script): the dealt Latin faces stay first for digits and Latin
+     words, and an Arabic face of the same character follows each, since Epilogue has no Arabic. -->
+<style>
+:root {
+  --font-display: "Epilogue", "Noto Kufi Arabic", system-ui, sans-serif;
+  --font-text: "Epilogue", "Noto Sans Arabic", system-ui, sans-serif;
+  --display-tracking: 0em;
+  --display-tracking-xl: 0em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/giant-type-pass/moment.js">
+<link rel="modulepreload" href="assets/moments/liquid-hover/moment.js">
+<!-- page CSS: only inside visuals -->
+<style>
+  /* the fighters are game renders on a transparent ground: shown whole, never cropped */
+  #fighters .tile__media { background: radial-gradient(70% 60% at 50% 62%, #2a1013 0%, var(--surface) 70%); }
+  #fighters .tile__media > img { object-fit: contain; object-position: 50% 100%; padding: 5% 0 4%; }
+  /* right to left: the drawn arrows point the way the page reads */
+  html[dir="rtl"] .m-arrow { transform: scaleX(-1); }
+  html[dir="rtl"] .link::after { transform: scaleX(-1); }
+  html[dir="rtl"]:not([data-motion="off"]) .link:is(:hover, :focus-visible)::after { transform: scaleX(-1) translateX(3px); }
+  #modes .mode-cols { margin-bottom: var(--s-7); }
+  #modes .mode-cols h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin: 0 0 var(--s-2); }
+  #modes .mode-cols p { margin: 0; color: var(--ink); }
+  #moul-taxi .taxi-side { display: grid; gap: var(--s-5); }
+  #moul-taxi .frame { aspect-ratio: 16 / 9; }
+  #moul-taxi .frame > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #moul-taxi .taxi-main { height: 100%; aspect-ratio: auto; }
+  @media (max-width: 1023px) { #moul-taxi .taxi-main { aspect-ratio: 16 / 9; height: auto; } }
+  #install .steps { counter-reset: step; display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  #install .steps li { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); align-items: baseline; font-size: var(--t-lead); line-height: 1.5; }
+  #install .steps li::before { counter-increment: step; content: counter(step); font: 500 var(--t-lead)/1 var(--font-display); color: var(--action); }
+  #install .install-shot { --ratio: 56.25%; }
+  #install .made { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; justify-content: flex-end; }
+  /* a tablet held upright: the fighters stay three to a row, the install picture a wider crop,
+     the two small taxi frames sit side by side */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #fighters .grid > .tile.span-4 { grid-column: auto / span 4; }
+    #modes .panel { --p-h: 260px; }
+    #install .install-shot { --ratio: 30%; }
+    #moul-taxi .taxi-side { grid-template-columns: 1fr 1fr; }
+  }
+  /* a phone: the hero's key art square so the first screen ends on it; one small taxi frame */
+  @media (max-width: 639px) {
+    .hero--product .hero__stage { aspect-ratio: 1 / 1; }
+    #moul-taxi .taxi-side > :last-child { display: none; }
+    #modes .panel { --p-h: 200px; }
+    #questions .panel { --p-h: 194px; }
+  }
+  /* the smallest phones (320): the bar keeps the name and the menu; the button waits in the sheet */
+  @media (max-width: 359px) { .nav:not(.is-open) .nav__actions { display: none; } }
+  /* the kit's ring in --action reads 2.8:1 on this near-black ground: the same ring, a lighter red */
+  :focus-visible { outline-color: #ff5b6b; }
+  #modes .panel { --p-h: 400px; }
+  #questions .panel { --p-h: 292px; margin-top: var(--s-6); }
+  #modes .panel > img, #questions .panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #cities .tile--big { --tile-ratio: 21 / 9; }
+  /* right to left: the kit pushes the bar's button with a physical left margin; mirror it */
+  @media (max-width: 1023px) {
+    html[dir="rtl"] .nav:not(.is-open) .nav__actions { margin-left: 0; margin-right: auto; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software (gaming)
+     deal: hero product (key art on the stage), nav nav-mega, close close-type, footer footer-statement,
+     rhythm dark-band (#cities on the inverse ground), buttons pill, mark stack, grounds none
+     palette black-crimson: a fighting game at night in red and near-black; the red of the Moroccan
+     flag and of the fez on the fighters; pairing epilogue (+ Noto Kufi / Noto Sans Arabic for the Darija)
+     moments: giant-type-pass (#route, the statement), liquid-hover (#moul-taxi, the chase frame);
+     letters-assemble was dealt and dealt again: Arabic letters are joined and cannot fly apart one by one.
+     effect: none (the key art is the hero) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">دوز للمحتوى</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>HARIT CH Games</a>
+    <nav class="nav__links" aria-label="القائمة">
+      <div class="nav__item">
+        <a class="nav__link" href="#fighters">دقّة <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">اللعبة</p>
+              <a href="#fighters">الشخصيات<span>ستة مقاتلين بقوة خارقة</span></a>
+              <a href="#cities">الساحات<span>ست مدن من طنجة للعيون</span></a>
+              <a href="#modes">أنواع اللعب<span>أركاد، تدريب، جوج لاعبين</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">التحميل</p>
+              <a href="#install">التنصيب<span>ثلاث خطوات على Windows</span></a>
+              <a href="#questions">أسئلة<span>فابور، الأنترنيت، التحذير</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#moul-taxi">
+              <div class="panel"><img class="frame__img" src="img/taxi-station-960.webp" srcset="img/taxi-station-480.webp 480w, img/taxi-station-960.webp 960w" sizes="(min-width: 1024px) 22vw, 92vw" width="960" height="540" alt="الطاكسي الحمر حدا محطة البنزين فالدار الكبيرة" loading="lazy"></div>
+              <span class="t-card">مول الطاكسي</span>
+              <span class="t-small muted">اللعبة الجاية، كنخدمو عليها</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#fighters">الشخصيات</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cities">الساحات</a></div>
+      <div class="nav__item"><a class="nav__link" href="#moul-taxi">مول الطاكسي</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">أسئلة</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/daqqa-1.0/Daqqa-1.0-Windows.zip" download>حمّل دقّة</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="القائمة">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- CLIENT FILE key art: img/key-marrakech.jpg is an in-engine capture (Jemaa el-Fna at night,
+       Moul Jellaba against Boujloud, HUD hidden, 2560x1440 by Daqqa/tools/site/site_shots.tscn) -->
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">دَقّة، لعبة قتال مغربية</h1>
+          <p class="hero__lead">ستة مقاتلين من الحكايات المغربية كيتضاربو فست مدن، من طنجة حتى العيون. النسخة 1.0 فابور على Windows، 549 MB.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/daqqa-1.0/Daqqa-1.0-Windows.zip" download>حمّل دقّة<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#fighters">شوف الشخصيات</a></div>
+      </div>
+      <div class="hero__stage">
+        <img src="img/key-marrakech-1600.webp" srcset="img/key-marrakech-800.webp 800w, img/key-marrakech-1600.webp 1600w, img/key-marrakech-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="مول الجلابة كيصدّ ضربة ديال بوجلود فوسط الحلقة فساحة جامع الفنا بالليل، والجمهور دايرين بيهم" style="--ly-pos: 50% 62%" fetchpriority="high" data-source="client" data-subject="Daqqa in-engine key art">
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="fighters" aria-labelledby="fighters-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="fighters-h">ستة مقاتلين. <span class="muted">كل واحد بضرباتو وقوّتو الخارقة.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="tile span-4" style="--tile-ratio: 1 / 1">
+            <div class="tile__media"><img src="img/fighter-jellaba-600.webp" srcset="img/fighter-jellaba-320.webp 320w, img/fighter-jellaba-600.webp 600w" sizes="(min-width: 640px) 30vw, 45vw" width="600" height="780" alt="مول الجلابة بجلابة مخطّطة وطربوش حمر، واقف فوضعية القتال" loading="lazy"></div>
+            <div class="tile__head"><h3>مول الجلابة</h3></div>
+            <p class="tile__facts">ملاكمة شعبية متوازنة، ساهل تبدا بيه · القوة الخارقة: البلغة الطايرة</p>
+          </article>
+          <article class="tile span-4" style="--tile-ratio: 1 / 1">
+            <div class="tile__media"><img src="img/fighter-aicha-600.webp" srcset="img/fighter-aicha-320.webp 320w, img/fighter-aicha-600.webp 600w" sizes="(min-width: 640px) 30vw, 45vw" width="600" height="780" alt="عيشة قنديشة بقفطان أبيض وحزام ذهبي ورجلين ديال الحافر" loading="lazy"></div>
+            <div class="tile__head"><h3>عيشة قنديشة</h3></div>
+            <p class="tile__facts">سريعة ومداها طويل، ركلات بالحافر · القوة الخارقة: الغيبة</p>
+          </article>
+          <article class="tile span-4" style="--tile-ratio: 1 / 1">
+            <div class="tile__media"><img src="img/fighter-saht-600.webp" srcset="img/fighter-saht-320.webp 320w, img/fighter-saht-600.webp 600w" sizes="(min-width: 640px) 30vw, 45vw" width="600" height="780" alt="سحت الليل بلباس كحل، جناحات وقناع بوذنين ديال الخفاش" loading="lazy"></div>
+            <div class="tile__head"><h3>سحت الليل</h3></div>
+            <p class="tile__facts">الأسرع والأخف، هجمات خاطفة · القوة الخارقة: خطفة الليل</p>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="tile span-4" style="--tile-ratio: 1 / 1">
+          <div class="tile__media"><img src="img/fighter-gnawi-600.webp" srcset="img/fighter-gnawi-320.webp 320w, img/fighter-gnawi-600.webp 600w" sizes="(min-width: 640px) 30vw, 45vw" width="600" height="780" alt="لمعلّم الكناوي بلباس زرق وحمر وشاشية، القراقب فيديه" loading="lazy"></div>
+          <div class="tile__head"><h3>لمعلّم الكناوي</h3></div>
+          <p class="tile__facts">إيقاع سريع، ضربات متتابعة بالقراقب · القوة الخارقة: الجدبة</p>
+        </article>
+        <article class="tile span-4" style="--tile-ratio: 1 / 1">
+          <div class="tile__media"><img src="img/fighter-boujloud-600.webp" srcset="img/fighter-boujloud-320.webp 320w, img/fighter-boujloud-600.webp 600w" sizes="(min-width: 640px) 30vw, 45vw" width="600" height="780" alt="بوجلود لابس جلود الماعز وراسو بقرون، فيديه جوج ديال الكرعين" loading="lazy"></div>
+          <div class="tile__head"><h3>بوجلود</h3></div>
+          <p class="tile__facts">ثقيل وقوي وصحتو كثر · القوة الخارقة: هجمة لقرون</p>
+        </article>
+        <article class="tile span-4" style="--tile-ratio: 1 / 1">
+          <div class="tile__media"><img src="img/fighter-itto-600.webp" srcset="img/fighter-itto-320.webp 320w, img/fighter-itto-600.webp 600w" sizes="(min-width: 640px) 30vw, 45vw" width="600" height="780" alt="إيطّو بلباس أمازيغي أبيض وحمر، البندير فيدها" loading="lazy"></div>
+          <div class="tile__head"><h3>إيطّو</h3></div>
+          <p class="tile__facts">دفاع قوي، البندير هو الدرع والسلاح · القوة الخارقة: رعدة أحيدوس</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="route" data-moment="giant-type-pass" data-moment-opts='{"image": "../../../img/laayoune-ring-1600.webp", "travel": 60, "focusY": 70}' aria-labelledby="route-h">
+    <div class="wrap">
+      <h2 class="mo-gt__type" id="route-h">من طنجة<br>حتى العيون</h2>
+      <div class="mo-gt__row"><p>الأركاد ستة ديال النزالات فست مدن، والصعوبة كتطلع مع كل مدينة. النهائي فساحة المشور فالعيون، مع غروب الصحرا.</p><a class="link" href="#cities">شوف الساحات</a></div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="cities" aria-labelledby="cities-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cities-h">ست ساحات، كل وحدة فمدينة</h2>
+      </div>
+      <div class="grid">
+        <article class="tile tile--big span-6">
+          <div class="tile__media"><img src="img/city-marrakech-1280.webp" srcset="img/city-marrakech-640.webp 640w, img/city-marrakech-1280.webp 1280w" sizes="(min-width: 640px) 46vw, 92vw" width="1280" height="720" alt="مول الجلابة وبوجلود فالحلقة ديال جامع الفنا بالليل، والفوانيس والحوانت من وراهم" loading="lazy"></div>
+          <div class="tile__head"><h3>مراكش</h3></div>
+          <p class="tile__facts">ساحة جامع الفنا · الليل</p>
+        </article>
+        <article class="tile tile--big span-6">
+          <div class="tile__media"><img src="img/city-laayoune-1280.webp" srcset="img/city-laayoune-640.webp 640w, img/city-laayoune-1280.webp 1280w" sizes="(min-width: 640px) 46vw, 92vw" width="1280" height="720" alt="بوجلود وإيطّو فساحة المشور فالعيون مع غروب الصحرا، والكثبان من وراهم" loading="lazy"></div>
+          <div class="tile__head"><h3>العيون</h3></div>
+          <p class="tile__facts">ساحة المشور · غروب الصحرا</p>
+        </article>
+        <article class="tile tile--wide span-3">
+          <div class="tile__media"><img src="img/city-tanja-960.webp" srcset="img/city-tanja-480.webp 480w, img/city-tanja-960.webp 960w" sizes="(min-width: 1024px) 22vw, 46vw" width="960" height="540" alt="الكناوي وسحت الليل فوق أرضية بالمربعات فسور المعگازين بطنجة، والبحر والبابور من وراهم" loading="lazy"></div>
+          <div class="tile__head"><h3>طنجة</h3></div>
+          <p class="tile__facts">سور المعگازين · الصباح</p>
+        </article>
+        <article class="tile tile--wide span-3">
+          <div class="tile__media"><img src="img/city-rbat-960.webp" srcset="img/city-rbat-480.webp 480w, img/city-rbat-960.webp 960w" sizes="(min-width: 1024px) 22vw, 46vw" width="960" height="540" alt="مول الجلابة وعيشة قنديشة فسطح قصبة الأوداية فالرباط، والسور الأبيض والزرق من وراهم" loading="lazy"></div>
+          <div class="tile__head"><h3>الرباط</h3></div>
+          <p class="tile__facts">قصبة الأوداية · نص النهار</p>
+        </article>
+        <article class="tile tile--wide span-3">
+          <div class="tile__media"><img src="img/city-casa-960.webp" srcset="img/city-casa-480.webp 480w, img/city-casa-960.webp 960w" sizes="(min-width: 1024px) 22vw, 46vw" width="960" height="540" alt="عيشة قنديشة ومول الجلابة فالكورنيش ديال الدار البيضاء فالعشية، والبحر من وراهم" loading="lazy"></div>
+          <div class="tile__head"><h3>الدار البيضاء</h3></div>
+          <p class="tile__facts">الكورنيش · العشية</p>
+        </article>
+        <article class="tile tile--wide span-3">
+          <div class="tile__media"><img src="img/city-agadir-960.webp" srcset="img/city-agadir-480.webp 480w, img/city-agadir-960.webp 960w" sizes="(min-width: 1024px) 22vw, 46vw" width="960" height="540" alt="إيطّو والكناوي فوق أرضية ملوّنة فكورنيش الشط بأكادير، والجبل والنخل من وراهم" loading="lazy"></div>
+          <div class="tile__head"><h3>أكادير</h3></div>
+          <p class="tile__facts">كورنيش الشط · العصر</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modes" aria-labelledby="modes-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="modes-h">أربعة أنواع ديال اللعب</h2>
+      </div>
+      <div class="grid mode-cols">
+        <div class="span-3"><h3>ضد الكمبيوتر</h3><p>ساهلة، متوسطة ولا صعيبة، فالمدينة اللي بغيتي.</p></div>
+        <div class="span-3"><h3>جوج لاعبين</h3><p>جوج على نفس الكلافيي، كل واحد بالمفاتيح ديالو.</p></div>
+        <div class="span-3"><h3>تدريب</h3><p>بلا وقت وبلا خسارة، ولائحة الضربات قدامك.</p></div>
+        <div class="span-3"><h3>أركاد</h3><p>ستة نزالات، والأخير ضد «الخيال» ديالك.</p></div>
+      </div>
+      <div class="panel">
+        <img style="object-position: 50% 78%" src="img/daqqa-arcade-1280.webp" srcset="img/daqqa-arcade-640.webp 640w, img/daqqa-arcade-1280.webp 1280w" sizes="92vw" width="1280" height="720" alt="شاشة الأركاد ديال مول الجلابة: الكارطات ديال الست نزالات من طنجة حتى العيون" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6 stack-6">
+          <h2 id="install-h">التنصيب فثلاث خطوات</h2>
+          <ol class="steps">
+            <li>حمّل الملف ديال اللعبة، 549 MB.</li>
+            <li>كليك يمين عليه، ومن بعد Extract All.</li>
+            <li>دخل للمجلد Daqqa وحل Play Daqqa.cmd.</li>
+          </ol>
+          <figure class="frame frame--photo install-shot">
+            <img class="frame__img" src="img/daqqa-menu-1280.webp" srcset="img/daqqa-menu-640.webp 640w, img/daqqa-menu-1280.webp 1280w" sizes="(min-width: 1024px) 44vw, 92vw" width="1280" height="720" alt="المينيو ديال دقّة: بدا، أركاد، الإعدادات، خرج، فوق ساحة فيها السور" loading="lazy">
+          </figure>
+        </div>
+        <ul class="rows rows--spec span-6 start-7">
+          <li><span class="rows__name">النسخة</span><span class="rows__value">1.0، 25 نونبر 2026</span></li>
+          <li><span class="rows__name">النظام</span><span class="rows__value made"><img class="ic ic-24" src="assets/icons/windows.svg" loading="lazy" alt="" width="24" height="24">Windows 10 ولا 11، 64 بيت</span></li>
+          <li><span class="rows__name">الحجم</span><span class="rows__value">549 MB، و887 MB من بعد الفك</span></li>
+          <li><span class="rows__name">التحكم</span><span class="rows__value">الكلافيي، حتى لجوج لاعبين</span></li>
+          <li><span class="rows__name">مصاوبة بـ</span><span class="rows__value made"><img class="ic ic-24" src="assets/icons/godot.svg" loading="lazy" alt="Godot" width="24" height="23">Godot 4.7 <img class="ic ic-24" src="assets/icons/blender.svg" loading="lazy" alt="Blender" width="24" height="20">Blender</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="moul-taxi" aria-labelledby="taxi-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="taxi-h">مول الطاكسي، اللعبة الجاية</h2>
+        <p>طاكسي صغير حمر فمدينة كبيرة فيها معالم من كل المغرب. كتهز الركاب بالكونتور، كتعمّر المازوط، وفالعشية كتخلص الروسيطة ديال 300 درهم. كنخدمو عليها دابا.</p>
+      </div>
+      <div class="grid">
+        <figure class="frame frame--photo taxi-main span-8" data-moment="liquid-hover" data-moment-opts='{"strength": 0.8}'>
+          <img src="img/taxi-chase-1280.webp" srcset="img/taxi-chase-640.webp 640w, img/taxi-chase-1280.webp 1280w" sizes="(min-width: 1024px) 60vw, 92vw" width="1280" height="720" alt="الطاكسي الحمر فالشارع بين البنايات البيضا، والكونتور ديال السرعة على 68" loading="lazy">
+        </figure>
+        <div class="taxi-side span-4">
+          <figure class="frame frame--photo"><img src="img/taxi-night-960.webp" srcset="img/taxi-night-480.webp 480w, img/taxi-night-960.webp 960w" sizes="(min-width: 1024px) 30vw, 46vw" width="960" height="540" alt="الطاكسي بالليل فالشارع، الضو ديال الفرانات شاعل" loading="lazy"></figure>
+          <figure class="frame frame--photo"><img src="img/taxi-cockpit-960.webp" srcset="img/taxi-cockpit-480.webp 480w, img/taxi-cockpit-960.webp 960w" sizes="(min-width: 1024px) 30vw, 46vw" width="960" height="540" alt="من داخل الطاكسي: الكونتور على 13.04 درهم وراكب كيقول Bonjour" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <h2 id="questions-h">أسئلة على دقّة</h2>
+          <p class="muted">اللي ما لقيتيش هنا، سولو فالكومنتير تحت الفيديوهات ديال HARIT CH.</p>
+          <div class="panel"><img src="img/daqqa-keys-1280.webp" srcset="img/daqqa-keys-640.webp 640w, img/daqqa-keys-1280.webp 1280w" sizes="(min-width: 1024px) 44vw, 92vw" width="1280" height="720" alt="شاشة المفاتيح ديال اللاعب 1: W و S للجنب، A و D لليسار واليمين، F للضربة الخفيفة و G للقوية" loading="lazy"></div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>واش دقّة فابور؟</h3><p>نعم، فابور كاملة، بلا إشهار وبلا شراء وسط اللعبة.</p></div>
+          <div class="faq__item"><h3>طلع ليك تحذير ديال Windows ملي حليتيها؟</h3><p>اللعبة ما موقّعاش بشهادة خالصة، داكشي علاش Windows كيحذّر. كليك على More info ومن بعد Run anyway.</p></div>
+          <div class="faq__item"><h3>واش خاصها الأنترنيت؟</h3><p>لا. من بعد التحميل كتلعب بلا أنترنيت.</p></div>
+          <div class="faq__item"><h3>واش كتخدم بالمانيط؟</h3><p>دابا غير بالكلافيي. والمفاتيح كيتبدلو من الإعدادات.</p></div>
+          <div class="faq__item"><h3>واش كاينة على Mac ولا الموبايل؟</h3><p>لا، غير Windows فهاد النسخة.</p></div>
+          <div class="faq__item"><h3>فين كيتحفظو الإعدادات؟</h3><p>فالمجلد userdata حدا اللعبة. كلشي كيتحفظ بوحدو، وإلا مسحتي المجلد Daqqa كيتمسح كلشي.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">حمّل دقّة فابور</h2>
+        <p class="t-small muted">549 MB · Windows 10 و11 · النسخة 1.0</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/daqqa-1.0/Daqqa-1.0-Windows.zip" download>حمّل دقّة<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>HARIT CH Games</a>
+          <p class="footer__lede">ألعاب PC مغربية من HARIT CH، فابور للتحميل.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>دقّة</h3><ul><li><a href="#fighters">الشخصيات</a></li><li><a href="#cities">الساحات</a></li><li><a href="#modes">أنواع اللعب</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>التحميل</h3><ul><li><a href="#install">التنصيب</a></li><li><a href="#questions">أسئلة</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>الألعاب</h3><ul><li><a href="#top">دقّة</a></li><li><a href="#moul-taxi">مول الطاكسي</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 HARIT CH Games</span>
+        <div class="socials"></div>
+        <span>Godot وBlender وWindows أسماء وعلامات ديال مّاليهم.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
