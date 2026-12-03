@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دَقّة: لعبة قتال مغربية فابور على Windows | HARIT CH Games</title>
-<meta name="description" content="ستة مقاتلين من الحكايات المغربية فست مدن، من طنجة حتى العيون. حمّل النسخة 1.0 وتلعب بوحدك ولا مع صاحبك على نفس الكلافيي.">
+<title>HARIT CH Games: دَقّة ومول الطاكسي، ألعاب مغربية فابور على Windows</title>
+<meta name="description" content="جوج ألعاب PC مغربية من HARIT CH: دَقّة ديال القتال ومول الطاكسي ديال السياقة. حمّلهم بلا كونط.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="دَقّة: لعبة قتال مغربية فابور على Windows">
-<meta property="og:description" content="ستة مقاتلين من الحكايات المغربية فست مدن، من طنجة حتى العيون.">
+<meta property="og:title" content="HARIT CH Games: ألعاب مغربية فابور على Windows">
+<meta property="og:description" content="دَقّة ديال القتال ومول الطاكسي ديال السياقة.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -68,11 +68,19 @@
   #modes .mode-cols { margin-bottom: var(--s-7); }
   #modes .mode-cols h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin: 0 0 var(--s-2); }
   #modes .mode-cols p { margin: 0; color: var(--ink); }
-  #moul-taxi .taxi-side { display: grid; gap: var(--s-5); }
+  /* from 1024 the big frame sets the row (16:9) and the two small ones share its height */
   #moul-taxi .frame { aspect-ratio: 16 / 9; }
-  #moul-taxi .frame > img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  #moul-taxi .taxi-main { height: 100%; aspect-ratio: auto; }
-  @media (max-width: 1023px) { #moul-taxi .taxi-main { aspect-ratio: 16 / 9; height: auto; } }
+  #moul-taxi .frame > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+  #moul-taxi .taxi-side { display: grid; gap: var(--s-5); }
+  @media (min-width: 1024px) {
+    #moul-taxi .taxi-side { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); height: 0; min-height: 100%; }
+    #moul-taxi .taxi-side .frame { aspect-ratio: auto; min-height: 0; }
+    #moul-taxi .taxi-main { aspect-ratio: auto; min-height: clamp(320px, 33vw, 500px); }
+    #moul-taxi .taxi-rider { aspect-ratio: 5 / 4; align-self: start; }
+  }
+  .close-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  .close-two .btn { width: 100%; }
+  @media (max-width: 639px) { .close-two { grid-template-columns: 1fr; gap: var(--s-3); } }
   #install .steps { counter-reset: step; display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
   #install .steps li { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); align-items: baseline; font-size: var(--t-lead); line-height: 1.5; }
   #install .steps li::before { counter-increment: step; content: counter(step); font: 500 var(--t-lead)/1 var(--font-display); color: var(--action); }
@@ -85,6 +93,7 @@
     #modes .panel { --p-h: 260px; }
     #install .install-shot { --ratio: 30%; }
     #moul-taxi .taxi-side { grid-template-columns: 1fr 1fr; }
+    #moul-taxi .taxi-rider { aspect-ratio: 3 / 1; }
   }
   /* a phone: the hero's key art square so the first screen ends on it; one small taxi frame */
   @media (max-width: 639px) {
@@ -138,9 +147,9 @@
               <a href="#questions">أسئلة<span>فابور، الأنترنيت، التحذير</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#moul-taxi">
-              <div class="panel"><img class="frame__img" src="img/taxi-station-960.webp" srcset="img/taxi-station-480.webp 480w, img/taxi-station-960.webp 960w" sizes="(min-width: 1024px) 22vw, 92vw" width="960" height="540" alt="الطاكسي الحمر حدا محطة البنزين فالدار الكبيرة" loading="lazy"></div>
+              <div class="panel"><img class="frame__img" src="img/moultaxi-drive-1280.webp" srcset="img/moultaxi-drive-640.webp 640w, img/moultaxi-drive-1280.webp 1280w, img/moultaxi-drive-1920.webp 1920w" sizes="(min-width: 1024px) 22vw, 92vw" width="1920" height="1080" alt="الطاكسي الحمر فالشارع" loading="lazy"></div>
               <span class="t-card">مول الطاكسي</span>
-              <span class="t-small muted">اللعبة الجاية، كنخدمو عليها</span>
+              <span class="t-small muted">لعبة سياقة، النسخة 1.1</span>
             </a>
           </div>
         </div>
@@ -151,7 +160,7 @@
       <div class="nav__item"><a class="nav__link" href="#questions">أسئلة</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/daqqa-1.0/Daqqa-1.0-Windows.zip" download>حمّل دقّة</a>
+      <a class="btn btn--primary" href="#contact">حمّل الألعاب</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="القائمة">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -167,9 +176,9 @@
       <div class="hero__head">
         <div>
           <h1 id="hero-h">دَقّة، لعبة قتال مغربية</h1>
-          <p class="hero__lead">ستة مقاتلين من الحكايات المغربية كيتضاربو فست مدن، من طنجة حتى العيون. النسخة 1.0 فابور على Windows، 549 MB.</p>
+          <p class="hero__lead">ستة مقاتلين من الحكايات المغربية كيتضاربو فست مدن، من طنجة حتى العيون. النسخة 1.0 فابور على Windows، <bdi dir="ltr">549 MB</bdi>.</p>
         </div>
-        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/daqqa-1.0/Daqqa-1.0-Windows.zip" download>حمّل دقّة<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#fighters">شوف الشخصيات</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/daqqa-1.0/Daqqa-1.0-Windows.zip" download>حمّل دقّة<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#moul-taxi">شوف مول الطاكسي</a></div>
       </div>
       <div class="hero__stage">
         <img src="img/key-marrakech-1600.webp" srcset="img/key-marrakech-800.webp 800w, img/key-marrakech-1600.webp 1600w, img/key-marrakech-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="مول الجلابة كيصدّ ضربة ديال بوجلود فوسط الحلقة فساحة جامع الفنا بالليل، والجمهور دايرين بيهم" style="--ly-pos: 50% 62%" fetchpriority="high" data-source="client" data-subject="Daqqa in-engine key art">
@@ -291,39 +300,57 @@
         <div class="span-6 stack-6">
           <h2 id="install-h">التنصيب فثلاث خطوات</h2>
           <ol class="steps">
-            <li>حمّل الملف ديال اللعبة، 549 MB.</li>
+            <li>حمّل الملف ديال اللعبة اللي بغيتي.</li>
             <li>كليك يمين عليه، ومن بعد Extract All.</li>
-            <li>دخل للمجلد Daqqa وحل Play Daqqa.cmd.</li>
+            <li>دخل للمجلد وحل الملف اللي كيبدا بـ Play.</li>
           </ol>
           <figure class="frame frame--photo install-shot">
             <img class="frame__img" src="img/daqqa-menu-1280.webp" srcset="img/daqqa-menu-640.webp 640w, img/daqqa-menu-1280.webp 1280w" sizes="(min-width: 1024px) 44vw, 92vw" width="1280" height="720" alt="المينيو ديال دقّة: بدا، أركاد، الإعدادات، خرج، فوق ساحة فيها السور" loading="lazy">
           </figure>
         </div>
         <ul class="rows rows--spec span-6 start-7">
-          <li><span class="rows__name">النسخة</span><span class="rows__value">1.0، 25 نونبر 2026</span></li>
-          <li><span class="rows__name">النظام</span><span class="rows__value made"><img class="ic ic-24" src="assets/icons/windows.svg" loading="lazy" alt="" width="24" height="24">Windows 10 ولا 11، 64 بيت</span></li>
-          <li><span class="rows__name">الحجم</span><span class="rows__value">549 MB، و887 MB من بعد الفك</span></li>
-          <li><span class="rows__name">التحكم</span><span class="rows__value">الكلافيي، حتى لجوج لاعبين</span></li>
+          <li><span class="rows__name">النسخة</span><span class="rows__value">دقّة 1.0 · مول الطاكسي 1.1</span></li>
+          <li><span class="rows__name">النظام</span><span class="rows__value made"><img class="ic ic-24" src="assets/icons/windows.svg" loading="lazy" alt="" width="24" height="24"><bdi dir="ltr">Windows 10</bdi> ولا 11، 64 بيت</span></li>
+          <li><span class="rows__name">الحجم</span><span class="rows__value">دقّة <bdi dir="ltr">549 MB</bdi> · مول الطاكسي <bdi dir="ltr">330 MB</bdi></span></li>
+          <li><span class="rows__name">التحكم</span><span class="rows__value">الكلافيي</span></li>
           <li><span class="rows__name">مصاوبة بـ</span><span class="rows__value made"><img class="ic ic-24" src="assets/icons/godot.svg" loading="lazy" alt="Godot" width="24" height="23">Godot 4.7 <img class="ic ic-24" src="assets/icons/blender.svg" loading="lazy" alt="Blender" width="24" height="20">Blender</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="section" id="moul-taxi" aria-labelledby="taxi-h">
+  <section class="section g2" id="moul-taxi" aria-labelledby="taxi-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="taxi-h">مول الطاكسي، اللعبة الجاية</h2>
-        <p>طاكسي صغير حمر فمدينة كبيرة فيها معالم من كل المغرب. كتهز الركاب بالكونتور، كتعمّر المازوط، وفالعشية كتخلص الروسيطة ديال 300 درهم. كنخدمو عليها دابا.</p>
+      <div class="group">
+        <div class="section-head section-head--split">
+          <div>
+            <h2 id="taxi-h">مول الطاكسي</h2>
+            <p>لعبة سياقة: نتا سعيد، مول طاكسي صغير حمر فمدينة فيها معالم من كل المغرب. النسخة 1.1، فابور، <bdi dir="ltr">330 MB</bdi>.</p>
+          </div>
+          <a class="btn btn--primary" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/moultaxi-1.1/MoulTaxi-1.1-Windows.zip" download>حمّل مول الطاكسي<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <div class="grid">
+          <figure class="frame frame--photo taxi-main span-8" data-moment="liquid-hover" data-moment-opts='{"strength": 0.8}'>
+            <img src="img/moultaxi-drive-1280.webp" srcset="img/moultaxi-drive-640.webp 640w, img/moultaxi-drive-1280.webp 1280w, img/moultaxi-drive-1920.webp 1920w" sizes="(min-width: 1024px) 60vw, 92vw" width="1920" height="1080" alt="الطاكسي الحمر كيدور بفران اليد فوسط كروازمة، والبنايات البيضا من وراه" loading="lazy">
+          </figure>
+          <div class="taxi-side span-4">
+            <figure class="frame frame--photo"><img src="img/moultaxi-stadium-960.webp" srcset="img/moultaxi-stadium-480.webp 480w, img/moultaxi-stadium-960.webp 960w" sizes="(min-width: 1024px) 30vw, 46vw" width="960" height="540" alt="الملعب شاعل بالليل نهار الماتش، والمدينة دايرة بيه" loading="lazy"></figure>
+            <figure class="frame frame--photo"><img src="img/moultaxi-cockpit-960.webp" srcset="img/moultaxi-cockpit-480.webp 480w, img/moultaxi-cockpit-960.webp 960w" sizes="(min-width: 1024px) 30vw, 46vw" width="960" height="540" alt="السياقة من داخل الطاكسي: الفولون، التسبيح معلّق فالمراية والشارع قدام" loading="lazy"></figure>
+          </div>
+        </div>
       </div>
       <div class="grid">
-        <figure class="frame frame--photo taxi-main span-8" data-moment="liquid-hover" data-moment-opts='{"strength": 0.8}'>
-          <img src="img/taxi-chase-1280.webp" srcset="img/taxi-chase-640.webp 640w, img/taxi-chase-1280.webp 1280w" sizes="(min-width: 1024px) 60vw, 92vw" width="1280" height="720" alt="الطاكسي الحمر فالشارع بين البنايات البيضا، والكونتور ديال السرعة على 68" loading="lazy">
+        <ul class="rows span-6">
+          <li><span class="rows__name">الركاب</span><p>حتى لثلاثة فالطاكسي، كل واحد بالوجهة، الكونتور والصبر ديالو.</p></li>
+          <li><span class="rows__name">الروسيطة</span><p>كل ليلة 300 درهم للحاج والمازوط عامر. الباقي ديالك.</p></li>
+          <li><span class="rows__name">البوليس</span><p>الضو الحمر، السرعة فوق 60 والسياقة بلا سمطة فيهم الخطية.</p></li>
+          <li><span class="rows__name">نهار الماتش</span><p>كل سبت، المشجعين كيقلبو على طاكسي يديهم للملعب.</p></li>
+          <li><span class="rows__name">المازوط</span><p>كينقص مع الطريق. وقف فالاستاسيون قبل ما يسالي ليك.</p></li>
+          <li><span class="rows__name">الراديو</span><p>ثلاثة ديال المحطات: شعبي، كناوي وإلكترو.</p></li>
+        </ul>
+        <figure class="frame frame--photo taxi-rider span-6 start-7">
+          <img src="img/moultaxi-rider-1280.webp" srcset="img/moultaxi-rider-640.webp 640w, img/moultaxi-rider-1280.webp 1280w" sizes="(min-width: 1024px) 44vw, 92vw" width="1280" height="720" alt="موظف مزروب كيطلع للطاكسي وكيطلب ساحة جامع الفنا، والكونتور بدا من 2 درهم" loading="lazy">
         </figure>
-        <div class="taxi-side span-4">
-          <figure class="frame frame--photo"><img src="img/taxi-night-960.webp" srcset="img/taxi-night-480.webp 480w, img/taxi-night-960.webp 960w" sizes="(min-width: 1024px) 30vw, 46vw" width="960" height="540" alt="الطاكسي بالليل فالشارع، الضو ديال الفرانات شاعل" loading="lazy"></figure>
-          <figure class="frame frame--photo"><img src="img/taxi-cockpit-960.webp" srcset="img/taxi-cockpit-480.webp 480w, img/taxi-cockpit-960.webp 960w" sizes="(min-width: 1024px) 30vw, 46vw" width="960" height="540" alt="من داخل الطاكسي: الكونتور على 13.04 درهم وراكب كيقول Bonjour" loading="lazy"></figure>
-        </div>
       </div>
     </div>
   </section>
@@ -332,17 +359,17 @@
     <div class="wrap">
       <div class="grid">
         <div class="span-6 stack-4">
-          <h2 id="questions-h">أسئلة على دقّة</h2>
+          <h2 id="questions-h">أسئلة على الألعاب</h2>
           <p class="muted">اللي ما لقيتيش هنا، سولو فالكومنتير تحت الفيديوهات ديال HARIT CH.</p>
           <div class="panel"><img src="img/daqqa-keys-1280.webp" srcset="img/daqqa-keys-640.webp 640w, img/daqqa-keys-1280.webp 1280w" sizes="(min-width: 1024px) 44vw, 92vw" width="1280" height="720" alt="شاشة المفاتيح ديال اللاعب 1: W و S للجنب، A و D لليسار واليمين، F للضربة الخفيفة و G للقوية" loading="lazy"></div>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>واش دقّة فابور؟</h3><p>نعم، فابور كاملة، بلا إشهار وبلا شراء وسط اللعبة.</p></div>
-          <div class="faq__item"><h3>طلع ليك تحذير ديال Windows ملي حليتيها؟</h3><p>اللعبة ما موقّعاش بشهادة خالصة، داكشي علاش Windows كيحذّر. كليك على More info ومن بعد Run anyway.</p></div>
-          <div class="faq__item"><h3>واش خاصها الأنترنيت؟</h3><p>لا. من بعد التحميل كتلعب بلا أنترنيت.</p></div>
-          <div class="faq__item"><h3>واش كتخدم بالمانيط؟</h3><p>دابا غير بالكلافيي. والمفاتيح كيتبدلو من الإعدادات.</p></div>
-          <div class="faq__item"><h3>واش كاينة على Mac ولا الموبايل؟</h3><p>لا، غير Windows فهاد النسخة.</p></div>
-          <div class="faq__item"><h3>فين كيتحفظو الإعدادات؟</h3><p>فالمجلد userdata حدا اللعبة. كلشي كيتحفظ بوحدو، وإلا مسحتي المجلد Daqqa كيتمسح كلشي.</p></div>
+          <div class="faq__item"><h3>واش الألعاب فابور؟</h3><p>نعم، بجوج فابور كاملين، بلا إشهار وبلا شراء وسط اللعبة.</p></div>
+          <div class="faq__item"><h3>طلع ليك تحذير ديال Windows ملي حليتيها؟</h3><p>الألعاب ما موقّعينش بشهادة خالصة، داكشي علاش Windows كيحذّر. كليك على More info ومن بعد Run anyway.</p></div>
+          <div class="faq__item"><h3>واش خاصهم الأنترنيت؟</h3><p>لا. من بعد التحميل كتلعب بلا أنترنيت.</p></div>
+          <div class="faq__item"><h3>واش كيخدمو بالمانيط؟</h3><p>دقّة غير بالكلافيي. مول الطاكسي فيها المفاتيح ديال المانيط، ولكن مازال ما تجرباتش على وحدة حقيقية.</p></div>
+          <div class="faq__item"><h3>واش كاينين على Mac ولا الموبايل؟</h3><p>لا، غير Windows دابا.</p></div>
+          <div class="faq__item"><h3>فين كيتحفظو الإعدادات؟</h3><p>فالمجلد userdata حدا اللعبة. إلا مسحتي المجلد ديال اللعبة كيتمسح الحفظ ديالك حتى هو.</p></div>
         </div>
       </div>
     </div>
@@ -353,10 +380,13 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">حمّل دقّة فابور</h2>
-        <p class="t-small muted">549 MB · Windows 10 و11 · النسخة 1.0</p>
+        <h2 id="close-h">حمّل الألعاب فابور</h2>
+        <p class="t-small muted">دقّة <bdi dir="ltr">549 MB</bdi> · مول الطاكسي <bdi dir="ltr">330 MB</bdi> · <bdi dir="ltr">Windows 10</bdi> و11</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/daqqa-1.0/Daqqa-1.0-Windows.zip" download>حمّل دقّة<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="close-two">
+        <a class="btn btn--primary btn--xl" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/daqqa-1.0/Daqqa-1.0-Windows.zip" download>حمّل دقّة<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary btn--xl" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/moultaxi-1.1/MoulTaxi-1.1-Windows.zip" download>حمّل مول الطاكسي<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -369,9 +399,9 @@
         <div class="span-2 footer__col"><h3>الألعاب</h3><ul><li><a href="#top">دقّة</a></li><li><a href="#moul-taxi">مول الطاكسي</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 HARIT CH Games</span>
+        <span dir="ltr">&copy; 2026 HARIT CH Games</span>
         <div class="socials"></div>
-        <span>Godot وBlender وWindows أسماء وعلامات ديال مّاليهم.</span>
+        <span><a href="licenses.txt">الرخص</a> · Godot وBlender وWindows أسماء وعلامات ديال مّاليهم.</span>
       </div>
     </div>
   </div>
