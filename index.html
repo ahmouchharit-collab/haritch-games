@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HARIT CH Games: دَقّة ومول الطاكسي، ألعاب مغربية فابور على Windows</title>
-<meta name="description" content="جوج ألعاب PC مغربية من HARIT CH: دَقّة ديال القتال ومول الطاكسي ديال السياقة. حمّلهم بلا كونط.">
+<title>HARIT CH Games: دَقّة، مول الطاكسي ورياض الشمع، ألعاب مغربية فابور على Windows</title>
+<meta name="description" content="ثلاثة ديال الألعاب PC مغربية من HARIT CH: دَقّة ديال القتال، مول الطاكسي ديال السياقة ورياض الشمع ديال الرعب. حمّلهم بلا كونط.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HARIT CH Games: ألعاب مغربية فابور على Windows">
-<meta property="og:description" content="دَقّة ديال القتال ومول الطاكسي ديال السياقة.">
+<meta property="og:description" content="دَقّة ديال القتال، مول الطاكسي ديال السياقة ورياض الشمع ديال الرعب.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -78,7 +78,17 @@
     #moul-taxi .taxi-main { aspect-ratio: auto; min-height: clamp(320px, 33vw, 500px); }
     #moul-taxi .taxi-rider { aspect-ratio: 5 / 4; align-self: start; }
   }
-  .close-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  .close-two { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); }
+  #riad-chmaa .frame { aspect-ratio: 16 / 9; }
+  #riad-chmaa .frame > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+  #riad-chmaa .riad-side { display: grid; gap: var(--s-5); }
+  #riad-chmaa .riad-note { border-inline-start: 2px solid var(--p-accent); padding-inline-start: var(--s-4); }
+  @media (min-width: 1024px) {
+    #riad-chmaa .riad-side { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); height: 0; min-height: 100%; }
+    #riad-chmaa .riad-side .frame { aspect-ratio: auto; min-height: 0; }
+    #riad-chmaa .riad-main { aspect-ratio: auto; min-height: clamp(320px, 33vw, 500px); }
+  }
+  @media (max-width: 1023px) { #riad-chmaa .riad-side { grid-template-columns: 1fr 1fr; } }
   .close-two .btn { width: 100%; }
   @media (max-width: 639px) { .close-two { grid-template-columns: 1fr; gap: var(--s-3); } }
   #install .steps { counter-reset: step; display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
@@ -157,6 +167,7 @@
       <div class="nav__item"><a class="nav__link" href="#fighters">الشخصيات</a></div>
       <div class="nav__item"><a class="nav__link" href="#cities">الساحات</a></div>
       <div class="nav__item"><a class="nav__link" href="#moul-taxi">مول الطاكسي</a></div>
+      <div class="nav__item"><a class="nav__link" href="#riad-chmaa">رياض الشمع</a></div>
       <div class="nav__item"><a class="nav__link" href="#questions">أسئلة</a></div>
     </nav>
     <div class="nav__actions">
@@ -309,10 +320,10 @@
           </figure>
         </div>
         <ul class="rows rows--spec span-6 start-7">
-          <li><span class="rows__name">النسخة</span><span class="rows__value">دقّة 1.0 · مول الطاكسي 1.1</span></li>
+          <li><span class="rows__name">النسخة</span><span class="rows__value">دقّة 1.0 · مول الطاكسي 1.1 · رياض الشمع 1.0</span></li>
           <li><span class="rows__name">النظام</span><span class="rows__value made"><img class="ic ic-24" src="assets/icons/windows.svg" loading="lazy" alt="" width="24" height="24"><bdi dir="ltr">Windows 10</bdi> ولا 11، 64 بيت</span></li>
-          <li><span class="rows__name">الحجم</span><span class="rows__value">دقّة <bdi dir="ltr">549 MB</bdi> · مول الطاكسي <bdi dir="ltr">330 MB</bdi></span></li>
-          <li><span class="rows__name">التحكم</span><span class="rows__value">الكلافيي</span></li>
+          <li><span class="rows__name">الحجم</span><span class="rows__value">دقّة <bdi dir="ltr">549 MB</bdi> · مول الطاكسي <bdi dir="ltr">330 MB</bdi> · رياض الشمع <bdi dir="ltr">190 MB</bdi></span></li>
+          <li><span class="rows__name">التحكم</span><span class="rows__value">الكلافيي (ورياض الشمع بالماوس)</span></li>
           <li><span class="rows__name">مصاوبة بـ</span><span class="rows__value made"><img class="ic ic-24" src="assets/icons/godot.svg" loading="lazy" alt="Godot" width="24" height="23">Godot 4.7 <img class="ic ic-24" src="assets/icons/blender.svg" loading="lazy" alt="Blender" width="24" height="20">Blender</span></li>
         </ul>
       </div>
@@ -355,6 +366,43 @@
     </div>
   </section>
 
+  <section class="section g2" id="riad-chmaa" aria-labelledby="riad-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head section-head--split">
+          <div>
+            <h2 id="riad-h">رياض الشمع</h2>
+            <p>لعبة رعب مغربية: دخلتي لرياض قديم فالليل، وعيشة قنديشة ساكنة فيه. شعل الشمع كامل فوق النجمة اللي فوسط الدار قبل ما تشدك، والباب يتحل مع الصباح. النسخة 1.0، فابور، <bdi dir="ltr">190 MB</bdi>.</p>
+          </div>
+          <a class="btn btn--primary" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/riadchmaa-1.0/RiadChmaa-1.0-Windows.zip" download>حمّل رياض الشمع<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <div class="grid">
+          <figure class="frame frame--photo riad-main span-8">
+            <img src="img/riad-main-1280.webp" srcset="img/riad-main-640.webp 640w, img/riad-main-1280.webp 1280w, img/riad-main-1920.webp 1920w" sizes="(min-width: 1024px) 60vw, 92vw" width="1920" height="1080" alt="عيشة قنديشة جاية كتجري فالدربوز ديال الطبقة الفوقانية، وضو البيل عليها" loading="lazy">
+          </figure>
+          <div class="riad-side span-4">
+            <figure class="frame frame--photo"><img src="img/riad-side1-960.webp" srcset="img/riad-side1-480.webp 480w, img/riad-side1-960.webp 960w" sizes="(min-width: 1024px) 30vw, 46vw" width="960" height="540" alt="النجمة فوسط الدار بالليل، والشمع شاعل فبلايصو" loading="lazy"></figure>
+            <figure class="frame frame--photo"><img src="img/riad-side2-960.webp" srcset="img/riad-side2-480.webp 480w, img/riad-side2-960.webp 960w" sizes="(min-width: 1024px) 30vw, 46vw" width="960" height="540" alt="عيشة كتحل خزانة فالكوزينة كتقلب على اللي مخبي فيها" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
+      <div class="grid">
+        <ul class="rows span-6">
+          <li><span class="rows__name">الشمع</span><p>كل شمعة عندها العلامة ديالها وبلاصتها فالنجمة. البريكة خصك تلقاها اللول.</p></li>
+          <li><span class="rows__name">السوارت</span><p>البيبان مسدودين بالنمرة، والسوارت مخبيين فالصنادق.</p></li>
+          <li><span class="rows__name">عيشة</span><p>كتقلب عليك وكتسمعك. إلا شافتك، هرب ولا تخبى.</p></li>
+          <li><span class="rows__name">التخبية</span><p>فالخزانة، فالصندوق، تحت الناموسية ولا ورا الستارة. وحبس النفس ملي تقرب.</p></li>
+          <li><span class="rows__name">البيل</span><p>هو الضو ديالك فالليل، والبطاريات كيساليو.</p></li>
+          <li><span class="rows__name">المستويات</span><p>ساهل، متوسط ولا صعيب: 4، 6 ولا 8 ديال الشمعات.</p></li>
+        </ul>
+        <div class="span-6 start-7 stack-4">
+          <figure class="frame frame--photo"><img src="img/riad-third-1280.webp" srcset="img/riad-third-640.webp 640w, img/riad-third-1280.webp 1280w" sizes="(min-width: 1024px) 44vw, 92vw" width="1280" height="720" alt="اليد كتشعل شمعة بالبريكة فوق البلاصة ديالها فالنجمة" loading="lazy"></figure>
+          <p class="riad-note t-small">فيها الظلام والخلعة. إلا شداتك كترجع للنجمة، والشمع اللي شعلتي باقي شاعل. وللي كيخاف بزاف كاين «نقص الخلعات القوية» فالإعدادات.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
       <div class="grid">
@@ -364,10 +412,10 @@
           <div class="panel"><img src="img/daqqa-keys-1280.webp" srcset="img/daqqa-keys-640.webp 640w, img/daqqa-keys-1280.webp 1280w" sizes="(min-width: 1024px) 44vw, 92vw" width="1280" height="720" alt="شاشة المفاتيح ديال اللاعب 1: W و S للجنب، A و D لليسار واليمين، F للضربة الخفيفة و G للقوية" loading="lazy"></div>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>واش الألعاب فابور؟</h3><p>نعم، بجوج فابور كاملين، بلا إشهار وبلا شراء وسط اللعبة.</p></div>
+          <div class="faq__item"><h3>واش الألعاب فابور؟</h3><p>نعم، كاملين فابور، بلا إشهار وبلا شراء وسط اللعبة.</p></div>
           <div class="faq__item"><h3>طلع ليك تحذير ديال Windows ملي حليتيها؟</h3><p>الألعاب ما موقّعينش بشهادة خالصة، داكشي علاش Windows كيحذّر. كليك على More info ومن بعد Run anyway.</p></div>
           <div class="faq__item"><h3>واش خاصهم الأنترنيت؟</h3><p>لا. من بعد التحميل كتلعب بلا أنترنيت.</p></div>
-          <div class="faq__item"><h3>واش كيخدمو بالمانيط؟</h3><p>دقّة غير بالكلافيي. مول الطاكسي فيها المفاتيح ديال المانيط، ولكن مازال ما تجرباتش على وحدة حقيقية.</p></div>
+          <div class="faq__item"><h3>واش كيخدمو بالمانيط؟</h3><p>دقّة غير بالكلافيي. مول الطاكسي ورياض الشمع فيهم المفاتيح ديال المانيط، ولكن مازال ما تجرباوش على وحدة حقيقية.</p></div>
           <div class="faq__item"><h3>واش كاينين على Mac ولا الموبايل؟</h3><p>لا، غير Windows دابا.</p></div>
           <div class="faq__item"><h3>فين كيتحفظو الإعدادات؟</h3><p>فالمجلد userdata حدا اللعبة. إلا مسحتي المجلد ديال اللعبة كيتمسح الحفظ ديالك حتى هو.</p></div>
         </div>
@@ -381,22 +429,23 @@
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">حمّل الألعاب فابور</h2>
-        <p class="t-small muted">دقّة <bdi dir="ltr">549 MB</bdi> · مول الطاكسي <bdi dir="ltr">330 MB</bdi> · <bdi dir="ltr">Windows 10</bdi> و11</p>
+        <p class="t-small muted">دقّة <bdi dir="ltr">549 MB</bdi> · مول الطاكسي <bdi dir="ltr">330 MB</bdi> · رياض الشمع <bdi dir="ltr">190 MB</bdi> · <bdi dir="ltr">Windows 10</bdi> و11</p>
       </div>
       <div class="close-two">
         <a class="btn btn--primary btn--xl" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/daqqa-1.0/Daqqa-1.0-Windows.zip" download>حمّل دقّة<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         <a class="btn btn--primary btn--xl" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/moultaxi-1.1/MoulTaxi-1.1-Windows.zip" download>حمّل مول الطاكسي<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary btn--xl" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/riadchmaa-1.0/RiadChmaa-1.0-Windows.zip" download>حمّل رياض الشمع<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>HARIT CH Games</a>
-          <p class="footer__lede">ألعاب PC مغربية من HARIT CH، فابور للتحميل.</p>
+          <p class="footer__lede">ألعاب PC مغربية من HARIT CH، فابور للتحميل. مصاوبين بمساعدة الذكاء الاصطناعي.</p>
         </div>
         <div class="span-2 footer__col"><h3>دقّة</h3><ul><li><a href="#fighters">الشخصيات</a></li><li><a href="#cities">الساحات</a></li><li><a href="#modes">أنواع اللعب</a></li></ul></div>
         <div class="span-2 footer__col"><h3>التحميل</h3><ul><li><a href="#install">التنصيب</a></li><li><a href="#questions">أسئلة</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>الألعاب</h3><ul><li><a href="#top">دقّة</a></li><li><a href="#moul-taxi">مول الطاكسي</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>الألعاب</h3><ul><li><a href="#top">دقّة</a></li><li><a href="#moul-taxi">مول الطاكسي</a></li><li><a href="#riad-chmaa">رياض الشمع</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span dir="ltr">&copy; 2026 HARIT CH Games</span>
