@@ -1,11 +1,13 @@
 HARIT CH Games: licences and credits
 
-Daqqa and Moul Taxi are original games by HARIT CH, made with the help of AI (Claude).
+Maroc Simulator (first released as Moul Taxi) and Daqqa are original games by HARIT CH, made with the help of AI (Claude).
+The trailer of Maroc Simulator is made of the game's own pictures and its own music.
 
 Public domain (CC0) material used in the games:
 - Character bodies: MakeHuman / MPFB
-- Textures, decals and scanned props (Moul Taxi): ambientCG (ambientcg.com) and Poly Haven (polyhaven.com)
-- Some interface and impact sounds (Moul Taxi): Kenney (kenney.nl)
+- Textures, decals and scanned props (Maroc Simulator): ambientCG (ambientcg.com) and Poly Haven (polyhaven.com)
+- Some interface and impact sounds (Maroc Simulator): Kenney (kenney.nl)
+- Fonts of this site and of the trailer: Cairo, Noto Sans Arabic and Anton (SIL Open Font License)
 
 These games are made with Godot Engine (https://godotengine.org/license).
 
