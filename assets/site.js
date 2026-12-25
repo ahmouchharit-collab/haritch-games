@@ -34,7 +34,7 @@
     run(!still);
   }
 
-  /* Maroc Simulator: pick a job */
+  /* pick a job (both games) */
   var st = $('.stage'), data = $('#jobs-data');
   if (st && data) {
     var jobs = JSON.parse(data.textContent), sv = $('video', st), btns = $$('.job');
@@ -53,9 +53,7 @@
     if (jobs[h]) { pick(h); $('#jobs').scrollIntoView(); }
   }
 
-  /* MAROC 2.0: the 35 names and the hours of the day */
-  var say = $('.say2');
-  if (say) $$('.names button').forEach(function(b, n, all){ b.addEventListener('click', function(){ all.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); say.textContent = b.dataset.line; }); });
+  /* MAROC 2.0: the hours of the day */
   var day = $('.day');
   if (day) {
     var r = $('input', day), out = $('output', day), pics = $$(':scope > img', day), where = $('.where', day);
