@@ -3,537 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maroc Simulator · محاكي المغرب: 18 خدمة فمدينة وحدة</title>
-<meta name="description" content="Maroc Simulator (محاكي المغرب): لعبة مغربية فيها مدينة وحدة كتعيش و18 خدمة: طاكسي، حانوت، قهوة، طوبيس، بوليس، كراج وباقي. حمّلها فابور للبيسي، وشوف التريلر والتصاور ديال كل خدمة.">
-<meta name="theme-color" content="#15110d">
+<title>HARIT CH Games: Maroc Simulator و MAROC 2.0</title>
+<meta name="description" content="جوج ألعاب مغربية ديال HARIT CH: Maroc Simulator للتيليفون فابور، و MAROC 2.0 للويندوز بـ $5 على itch.io.">
+<link rel="canonical" href="https://ahmouchharit-collab.github.io/haritch-games/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Maroc Simulator · محاكي المغرب">
-<meta property="og:description" content="Maroc Simulator (محاكي المغرب): لعبة مغربية فيها مدينة وحدة كتعيش و18 خدمة: طاكسي، حانوت، قهوة، طوبيس، بوليس، كراج وباقي. حمّلها فابور للبيسي، وشوف التريلر والتصاور ديال كل خدمة.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:url" content="https://ahmouchharit-collab.github.io/haritch-games/">
+<meta property="og:title" content="HARIT CH Games: Maroc Simulator و MAROC 2.0">
+<meta property="og:description" content="جوج ألعاب مغربية ديال HARIT CH: Maroc Simulator للتيليفون فابور، و MAROC 2.0 للويندوز بـ $5 على itch.io.">
+<meta property="og:image" content="https://ahmouchharit-collab.github.io/haritch-games/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@600..900&family=Noto+Sans+Arabic:wght@400..600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero-1920.webp" imagesrcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" imagesizes="100vw">
-<style>
-:root{--bg:#15110d;--surface:#211a13;--line:#3a2f24;--ink:#fff8ec;--muted:#cdbfa8;--red:#c1272d;--red-2:#a81f25;--green:#006233;--gold:#f2c14e;
-  --kufi:"Cairo","Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;--sans:"Noto Sans Arabic",system-ui,"Segoe UI",sans-serif;--num:"Anton","Impact",sans-serif;--nav:64px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
-img,video{display:block;max-width:100%;height:auto}
-a{color:inherit}
-h1,h2{font-family:var(--kufi);font-weight:800;line-height:1.25;margin:0}
-p{margin:0}
-.wrap{width:min(1400px,100% - 64px);margin-inline:auto}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--gold);color:#111;padding:10px 16px;border-radius:8px;z-index:60;font-weight:600}
-.skip:focus{top:12px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.zellige{height:12px;background:
-  linear-gradient(135deg,var(--green) 25%,transparent 25%) 0 0/16px 12px,
-  linear-gradient(225deg,var(--green) 25%,transparent 25%) 0 0/16px 12px,
-  linear-gradient(315deg,var(--ink) 25%,transparent 25%) 8px 0/16px 12px,
-  linear-gradient(45deg,var(--ink) 25%,transparent 25%) 8px 0/16px 12px,var(--red)}
-
-/* nav */
-.nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;background:rgba(21,17,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--num);font-size:22px;letter-spacing:.04em}
-.brand img{width:38px;height:38px;border-radius:9px}
-.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
-.nav li a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:16px;color:var(--muted);transition:color .2s,background .2s}
-.nav li a:hover{color:var(--ink);background:var(--surface)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:10px;border:2px solid transparent;font:600 18px/1.2 var(--kufi);text-decoration:none;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(1px)}
-.btn-red{background:var(--red);color:#fff}
-.btn-red:hover{background:var(--red-2)}
-.btn-line{border-color:rgba(255,248,236,.55);color:var(--ink);background:rgba(21,17,13,.35)}
-.btn-line:hover{border-color:var(--gold)}
-.btn svg{width:20px;height:20px;fill:currentColor}
-.nav .btn{min-height:44px;padding:8px 18px;font-size:16px}
-
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding-top:var(--nav)}
-.hero-art{position:absolute;inset:var(--nav) 0 0 0;width:100%;height:calc(100% - var(--nav));object-fit:cover;object-position:50% 50%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,13,0) 60%,rgba(21,17,13,.9) 76%,var(--bg) 100%)}
-.hero .wrap{position:relative;z-index:2;padding-block:0 36px}
-.hero h1{font-size:clamp(32px,3.6vw,56px);line-height:1.2;color:var(--ink);text-shadow:0 3px 0 rgba(0,0,0,.5),0 0 30px rgba(0,0,0,.8)}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero .lead{max-width:46em;margin-top:10px;font-size:clamp(18px,1.5vw,21px);color:var(--ink)}
-.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
-.hero h1,.hero .lead,.hero .acts{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-.hero .lead{animation-delay:.12s}.hero .acts{animation-delay:.22s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-
-/* sections */
-section{position:relative}
-.screen{min-height:100svh;display:flex;align-items:center;padding-block:calc(var(--nav) + 24px) 40px}
-.screen > .wrap{display:grid;gap:28px}
-.head{display:grid;gap:8px}
-.head h2{font-size:clamp(30px,3.6vw,50px)}
-.head p{color:var(--muted);max-width:40em}
-.kicker{font:400 18px/1 var(--num);letter-spacing:.14em;color:var(--gold)}
-
-/* trailer */
-.film{position:relative;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/9;max-height:calc(100svh - var(--nav) - 210px);margin-inline:auto;width:100%;max-width:calc((100svh - var(--nav) - 210px) * 16 / 9)}
-.film video{width:100%;height:100%;object-fit:cover}
-
-/* the 18 tiles */
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.tile{position:relative;display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/10;text-decoration:none;background:var(--surface);border:1px solid var(--line);transition:transform .18s,border-color .18s}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.82) 100%)}
-.tile:hover{transform:translateY(-2px);border-color:var(--c)}
-.tile:hover img{transform:scale(1.03)}
-.tile-n{position:absolute;top:8px;inset-inline-start:10px;z-index:2;font:400 18px/1 var(--num);color:var(--c);text-shadow:0 1px 6px #000}
-.tile-name{position:absolute;inset:auto 10px 8px 10px;z-index:2;font:600 15px/1.35 var(--kufi);text-shadow:0 1px 6px #000}
-
-/* a job */
-.job{min-height:100svh;display:flex;align-items:center;padding-block:calc(var(--nav) + 20px) 32px;border-top:1px solid var(--line)}
-.job .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:center}
-.job.flip .job-text{order:2}
-.job.flip .wrap{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
-.num{font:400 clamp(64px,7vw,104px)/1 var(--num);color:var(--c)}
-.num span{font-size:.36em;color:var(--muted);margin-inline-start:6px}
-.job h2{font-size:clamp(30px,3.2vw,46px);margin-top:10px}
-.job h2::after{content:"";display:block;width:72px;height:5px;border-radius:3px;background:var(--c);margin-top:16px}
-.line{margin-top:16px;color:var(--muted);font-size:19px;max-width:22em}
-.job-media{display:grid;gap:12px}
-.clip{position:relative;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/9}
-.clip video{width:100%;height:100%;object-fit:cover}
-.clip-btn{position:absolute;inset:auto auto 12px 12px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(21,17,13,.78);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .2s}
-.clip-btn:hover{transform:scale(1.08);background:var(--red)}
-.clip-btn:active{transform:scale(.96)}
-.clip-btn svg{width:24px;height:24px;fill:currentColor}
-.clip-btn .i-pause{display:none}
-.clip-btn[aria-pressed="true"] .i-pause{display:block}
-.clip-btn[aria-pressed="true"] .i-play{display:none}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.shot{display:block;border-radius:9px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:var(--surface)}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.shot:hover img{transform:scale(1.03)}
-
-/* the city */
-.city .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px}
-.facts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}
-.facts li{position:relative;padding-inline-start:26px;color:var(--ink)}
-.facts li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:12px;height:12px;background:var(--gold);transform:rotate(45deg)}
-.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-/* the close */
-.get{background:linear-gradient(180deg,var(--bg),#1d120f)}
-.gets{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
-.getcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
-.getcard > img{width:100%;aspect-ratio:2/1;object-fit:cover}
-.getbody{display:grid;gap:12px;align-content:start;padding:22px 26px 28px}
-.getbody h3{margin:0;font:800 clamp(24px,2.2vw,32px)/1.25 var(--kufi)}
-.getbody .facts{margin-top:2px}
-.getbody .btn,.getbody .soon{justify-self:start;margin-top:8px}
-.note{font-size:15px;line-height:1.6;color:var(--muted)}
-.soon{display:inline-flex;align-items:center;gap:12px;margin-top:8px;padding:14px 22px;border-radius:10px;border:2px dashed var(--gold);font:600 18px/1.3 var(--kufi);color:var(--gold)}
-.soon svg{width:26px;height:26px;fill:currentColor}
-.cover{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
-footer a{text-underline-offset:4px}
-footer a:hover{color:var(--ink)}
-
-/* the big picture */
-dialog.zoom{border:0;padding:0;background:transparent;max-width:min(96vw,1600px);max-height:92vh}
-dialog.zoom::backdrop{background:rgba(0,0,0,.86)}
-dialog.zoom img{max-height:92vh;width:auto;border-radius:10px}
-dialog.zoom button{position:fixed;top:14px;inset-inline-end:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:24px;cursor:pointer}
-
-@media (max-width:1000px){
-  .tiles{grid-template-columns:repeat(3,1fr)}
-  .job .wrap,.job.flip .wrap,.city .wrap{grid-template-columns:1fr;gap:22px}
-  .gets{grid-template-columns:1fr}
-  .job.flip .job-text{order:0}
-  .num{font-size:56px}
-  .nav ul{display:none}
-  .job,.screen{min-height:0;padding-block:calc(var(--nav) + 28px) 44px}
-  .film{max-height:none;max-width:none}
-}
-@media (max-width:560px){
-  body{font-size:17px}
-  .wrap{width:calc(100% - 32px)}
-  .tiles{grid-template-columns:repeat(2,1fr);gap:10px}
-  .hero .acts .btn,.getbody .btn{width:100%}
-  .shots{gap:8px}
-  .brand span{font-size:17px;white-space:nowrap}
-  .hero{min-height:0;display:block}
-  .hero-art{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/9}
-  .hero::after{display:none}
-  .hero .wrap{padding-block:22px 34px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="t-hub">
 <a class="skip" href="#main">سير للمحتوى</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Maroc Simulator، الفوق ديال الصفحة"><img src="img/icon-96.png" width="38" height="38" alt=""><span dir="ltr">MAROC SIMULATOR</span></a>
-    <nav aria-label="القائمة"><ul>
-      <li><a href="#trailer">التريلر</a></li>
-      <li><a href="#jobs">18 خدمة</a></li>
-      <li><a href="#city">المدينة</a></li>
-      <li><a href="#get">التحميل</a></li>
-    </ul></nav>
-    <a class="btn btn-red" href="#get">حمّل اللعبة</a>
-  </div>
-</header>
-
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./" dir="ltr" aria-current="page">HARIT CH <span>GAMES</span></a>
+  <nav class="games" aria-label="الألعاب">
+    <a href="maroc-simulator/"><bdi dir="ltr">Maroc Simulator</bdi></a>
+    <a href="maroc-2/"><bdi dir="ltr">MAROC 2.0</bdi></a>
+  </nav>
+</div></header>
 <main id="main">
-<section class="hero" id="top">
-  <img class="hero-art" src="img/hero-1920.webp" srcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="الرسمة ديال Maroc Simulator: مول الطاكسي، مول الحانوت، مول القهوة، البوليسي وباقي الخدامة ديال المدينة" fetchpriority="high">
-  <div class="wrap">
-    <h1><span class="sr">Maroc Simulator، محاكي المغرب: </span><em>18 خدمة</em> فمدينة وحدة</h1>
-    <p class="lead">مدينة مغربية كتعيش بوحدها، وانت كتجيب نهارك فيها: طاكسي، حانوت، قهوة، طوبيس، بوليس، كراج وباقي.</p>
-    <div class="acts">
-      <a class="btn btn-red" href="#get"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg>حمّل للبيسي</a>
-      <a class="btn btn-line" href="#trailer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>شوف التريلر</a>
+<div class="wrap hub-h"><h1>جوج ألعاب مغربية. ورّك على اللعبة باش تدخل للباج ديالها.</h1></div>
+<div class="doors">
+  <a class="door door-sim" href="maroc-simulator/">
+    <img src="assets/hub-simulator.webp" width="958" height="1354" alt="الرسمة ديال Maroc Simulator: مول الطاكسي الحمرا" fetchpriority="high">
+    <div class="door-in">
+      <img class="logo" src="assets/logo-simulator.webp" alt="Maroc Simulator، محاكي المغرب">
+      <p>مدينة مغربية فتيليفونك، و20 خدمة تجرب.</p>
+      <ul class="tags"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zm0 3v13h10V5zm4 14.2v1.3h2v-1.3z"/></svg><bdi dir="ltr">Android</bdi></li><li>فابور</li><li>قريبا</li></ul>
+      <span class="btn">دخل لـ <bdi dir="ltr">Maroc Simulator</bdi><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l1.4 1.4L11.8 11H20v2h-8.2l3.6 3.6L14 18l-6-6z"/></svg></span>
     </div>
-  </div>
-</section>
-<div class="zellige" aria-hidden="true"></div>
-
-<section class="screen" id="trailer">
-  <div class="wrap">
-    <div class="head"><p class="kicker" dir="ltr">TRAILER</p><h2>التريلر ديال اللعبة</h2></div>
-    <div class="film"><video controls playsinline preload="metadata" poster="media/trailer-poster.jpg" width="1920" height="1080" aria-label="التريلر ديال Maroc Simulator"><source src="media/trailer.mp4" type="video/mp4"></video></div>
-  </div>
-</section>
-
-<section class="screen" id="jobs">
-  <div class="wrap">
-    <div class="head"><p class="kicker" dir="ltr">18 JOBS</p><h2>اختار الخدمة ديالك</h2><p>كل خدمة عندها القواعد ديالها، الفلوس ديالها، والمشاكل ديالها. ورّك على وحدة باش تشوف الفيديو والتصاور.</p></div>
-    <div class="tiles"><a class="tile" href="#taxi" style="--c:#f2c230"><img src="img/tile-taxi.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">01</bdi></span><span class="tile-name">الطاكسي الصغيرة الحمرا</span></a><a class="tile" href="#app" style="--c:#2d9cdb"><img src="img/tile-app.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">02</bdi></span><span class="tile-name">هزّني</span></a><a class="tile" href="#wakkalni" style="--c:#e8613c"><img src="img/tile-wakkalni.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">03</bdi></span><span class="tile-name">وكلني</span></a><a class="tile" href="#hanout" style="--c:#27ae60"><img src="img/tile-hanout.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">04</bdi></span><span class="tile-name">مول الحانوت</span></a><a class="tile" href="#guardian" style="--c:#f39c12"><img src="img/tile-guardian.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">05</bdi></span><span class="tile-name">مول الجيلي</span></a><a class="tile" href="#cafe" style="--c:#b9793f"><img src="img/tile-cafe.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">06</bdi></span><span class="tile-name">مول القهوة</span></a><a class="tile" href="#bus" style="--c:#16a085"><img src="img/tile-bus.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">07</bdi></span><span class="tile-name">مول الطوبيس</span></a><a class="tile" href="#cart" style="--c:#6ab04c"><img src="img/tile-cart.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">08</bdi></span><span class="tile-name">مول الخضرة</span></a><a class="tile" href="#smuggler" style="--c:#9aa5a6"><img src="img/tile-smuggler.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">09</bdi></span><span class="tile-name">مول الكونطربوند</span></a><a class="tile" href="#lemon" style="--c:#f1c40f"><img src="img/tile-lemon.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">10</bdi></span><span class="tile-name">مول عصير الليمون</span></a><a class="tile" href="#police" style="--c:#4f7fe0"><img src="img/tile-police.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">11</bdi></span><span class="tile-name">البوليسي</span></a><a class="tile" href="#mechanic" style="--c:#d9822b"><img src="img/tile-mechanic.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">12</bdi></span><span class="tile-name">مول الكراج</span></a><a class="tile" href="#sheep" style="--c:#b08a55"><img src="img/tile-sheep.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">13</bdi></span><span class="tile-name">مول الحوالا</span></a><a class="tile" href="#tuna" style="--c:#e09a3b"><img src="img/tile-tuna.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">14</bdi></span><span class="tile-name">مول الطون</span></a><a class="tile" href="#truck" style="--c:#4d8fd6"><img src="img/tile-truck.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">15</bdi></span><span class="tile-name">شيفور الموك</span></a><a class="tile" href="#control" style="--c:#e0762a"><img src="img/tile-control.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">16</bdi></span><span class="tile-name">كونترول الطوبيس</span></a><a class="tile" href="#grand" style="--c:#c9a227"><img src="img/tile-grand.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">17</bdi></span><span class="tile-name">طاكسي كبير</span></a><a class="tile" href="#hotel" style="--c:#b06fd0"><img src="img/tile-hotel.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tile-n" aria-hidden="true"><bdi dir="ltr">18</bdi></span><span class="tile-name">مول الأوتيل</span></a></div>
-  </div>
-</section>
-
-<section class="job" id="taxi" style="--c:#f2c230">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">01<span>/18</span></bdi></p>
-      <h2>الطاكسي الصغيرة الحمرا</h2>
-      <p class="line">دور فالمدينة وهز الناس اللي كيشيرو ليك</p>
+  </a>
+  <a class="door door-m2" href="maroc-2/">
+    <img src="assets/hub-maroc2.webp" width="1200" height="1468" alt="سعيد فوق الموطور ديالو وسط المدينة، من وسط لعبة MAROC 2.0" fetchpriority="high">
+    <div class="door-in">
+      <img class="logo" src="assets/logo-maroc2.webp" alt="MAROC 2.0، ماروك 2.0">
+      <p>القصة ديال سعيد: من موطور قديم حتى للقصر.</p>
+      <ul class="tags"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 011 1v11a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V5a1 1 0 011-1zm1 2v9h16V6z"/></svg><bdi dir="ltr">Windows</bdi></li><li><bdi dir="ltr">$5</bdi></li><li><bdi dir="ltr">itch.io</bdi></li></ul>
+      <span class="btn">دخل لـ <bdi dir="ltr">MAROC 2.0</bdi><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l1.4 1.4L11.8 11H20v2h-8.2l3.6 3.6L14 18l-6-6z"/></svg></span>
     </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/taxi-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: الطاكسي الصغيرة الحمرا"><source src="media/taxi.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال الطاكسي الصغيرة الحمرا"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/taxi-1-1600.webp" data-zoom aria-label="الطاكسي الصغيرة الحمرا، تصويرة 1: كبّر التصويرة"><img src="img/taxi-1-640.webp" srcset="img/taxi-1-640.webp 640w, img/taxi-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="الطاكسي الصغيرة الحمرا، تصويرة 1"></a><a class="shot" href="img/taxi-2-1600.webp" data-zoom aria-label="الطاكسي الصغيرة الحمرا، تصويرة 2: كبّر التصويرة"><img src="img/taxi-2-640.webp" srcset="img/taxi-2-640.webp 640w, img/taxi-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="الطاكسي الصغيرة الحمرا، تصويرة 2"></a><a class="shot" href="img/taxi-3-1600.webp" data-zoom aria-label="الطاكسي الصغيرة الحمرا، تصويرة 3: كبّر التصويرة"><img src="img/taxi-3-640.webp" srcset="img/taxi-3-640.webp 640w, img/taxi-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="الطاكسي الصغيرة الحمرا، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job flip" id="app" style="--c:#2d9cdb">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">02<span>/18</span></bdi></p>
-      <h2>هزّني</h2>
-      <p class="line">طوموبيل بيضا، الكورسات كيجيو فالتيليفون</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/app-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: هزّني"><source src="media/app.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال هزّني"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/app-1-1600.webp" data-zoom aria-label="هزّني، تصويرة 1: كبّر التصويرة"><img src="img/app-1-640.webp" srcset="img/app-1-640.webp 640w, img/app-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="هزّني، تصويرة 1"></a><a class="shot" href="img/app-2-1600.webp" data-zoom aria-label="هزّني، تصويرة 2: كبّر التصويرة"><img src="img/app-2-640.webp" srcset="img/app-2-640.webp 640w, img/app-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="هزّني، تصويرة 2"></a><a class="shot" href="img/app-3-1600.webp" data-zoom aria-label="هزّني، تصويرة 3: كبّر التصويرة"><img src="img/app-3-640.webp" srcset="img/app-3-640.webp 640w, img/app-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="هزّني، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job" id="wakkalni" style="--c:#e8613c">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">03<span>/18</span></bdi></p>
-      <h2>وكلني</h2>
-      <p class="line">وصّل الماكلة بالموطور قبل ما تبرد</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/wakkalni-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: وكلني"><source src="media/wakkalni.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال وكلني"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/wakkalni-1-1600.webp" data-zoom aria-label="وكلني، تصويرة 1: كبّر التصويرة"><img src="img/wakkalni-1-640.webp" srcset="img/wakkalni-1-640.webp 640w, img/wakkalni-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="وكلني، تصويرة 1"></a><a class="shot" href="img/wakkalni-2-1600.webp" data-zoom aria-label="وكلني، تصويرة 2: كبّر التصويرة"><img src="img/wakkalni-2-640.webp" srcset="img/wakkalni-2-640.webp 640w, img/wakkalni-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="وكلني، تصويرة 2"></a><a class="shot" href="img/wakkalni-3-1600.webp" data-zoom aria-label="وكلني، تصويرة 3: كبّر التصويرة"><img src="img/wakkalni-3-640.webp" srcset="img/wakkalni-3-640.webp 640w, img/wakkalni-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="وكلني، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job flip" id="hanout" style="--c:#27ae60">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">04<span>/18</span></bdi></p>
-      <h2>مول الحانوت</h2>
-      <p class="line">بيع، سجّل الكريدي، وحضي من الشفارة</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/hanout-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول الحانوت"><source src="media/hanout.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول الحانوت"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/hanout-1-1600.webp" data-zoom aria-label="مول الحانوت، تصويرة 1: كبّر التصويرة"><img src="img/hanout-1-640.webp" srcset="img/hanout-1-640.webp 640w, img/hanout-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الحانوت، تصويرة 1"></a><a class="shot" href="img/hanout-2-1600.webp" data-zoom aria-label="مول الحانوت، تصويرة 2: كبّر التصويرة"><img src="img/hanout-2-640.webp" srcset="img/hanout-2-640.webp 640w, img/hanout-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الحانوت، تصويرة 2"></a><a class="shot" href="img/hanout-3-1600.webp" data-zoom aria-label="مول الحانوت، تصويرة 3: كبّر التصويرة"><img src="img/hanout-3-640.webp" srcset="img/hanout-3-640.webp 640w, img/hanout-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الحانوت، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job" id="guardian" style="--c:#f39c12">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">05<span>/18</span></bdi></p>
-      <h2>مول الجيلي</h2>
-      <p class="line">ستيوني الطوموبيلات وخلّص راسك</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/guardian-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول الجيلي"><source src="media/guardian.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول الجيلي"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/guardian-1-1600.webp" data-zoom aria-label="مول الجيلي، تصويرة 1: كبّر التصويرة"><img src="img/guardian-1-640.webp" srcset="img/guardian-1-640.webp 640w, img/guardian-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الجيلي، تصويرة 1"></a><a class="shot" href="img/guardian-2-1600.webp" data-zoom aria-label="مول الجيلي، تصويرة 2: كبّر التصويرة"><img src="img/guardian-2-640.webp" srcset="img/guardian-2-640.webp 640w, img/guardian-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الجيلي، تصويرة 2"></a><a class="shot" href="img/guardian-3-1600.webp" data-zoom aria-label="مول الجيلي، تصويرة 3: كبّر التصويرة"><img src="img/guardian-3-640.webp" srcset="img/guardian-3-640.webp 640w, img/guardian-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الجيلي، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job flip" id="cafe" style="--c:#b9793f">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">06<span>/18</span></bdi></p>
-      <h2>مول القهوة</h2>
-      <p class="line">الكوموندات، الماتش، والويفي</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/cafe-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول القهوة"><source src="media/cafe.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول القهوة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/cafe-1-1600.webp" data-zoom aria-label="مول القهوة، تصويرة 1: كبّر التصويرة"><img src="img/cafe-1-640.webp" srcset="img/cafe-1-640.webp 640w, img/cafe-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول القهوة، تصويرة 1"></a><a class="shot" href="img/cafe-2-1600.webp" data-zoom aria-label="مول القهوة، تصويرة 2: كبّر التصويرة"><img src="img/cafe-2-640.webp" srcset="img/cafe-2-640.webp 640w, img/cafe-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول القهوة، تصويرة 2"></a><a class="shot" href="img/cafe-3-1600.webp" data-zoom aria-label="مول القهوة، تصويرة 3: كبّر التصويرة"><img src="img/cafe-3-640.webp" srcset="img/cafe-3-640.webp 640w, img/cafe-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول القهوة، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job" id="bus" style="--c:#16a085">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">07<span>/18</span></bdi></p>
-      <h2>مول الطوبيس</h2>
-      <p class="line">خط واحد، المحطات، والتيكيات</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/bus-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول الطوبيس"><source src="media/bus.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول الطوبيس"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/bus-1-1600.webp" data-zoom aria-label="مول الطوبيس، تصويرة 1: كبّر التصويرة"><img src="img/bus-1-640.webp" srcset="img/bus-1-640.webp 640w, img/bus-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الطوبيس، تصويرة 1"></a><a class="shot" href="img/bus-2-1600.webp" data-zoom aria-label="مول الطوبيس، تصويرة 2: كبّر التصويرة"><img src="img/bus-2-640.webp" srcset="img/bus-2-640.webp 640w, img/bus-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الطوبيس، تصويرة 2"></a><a class="shot" href="img/bus-3-1600.webp" data-zoom aria-label="مول الطوبيس، تصويرة 3: كبّر التصويرة"><img src="img/bus-3-640.webp" srcset="img/bus-3-640.webp 640w, img/bus-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الطوبيس، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job flip" id="cart" style="--c:#6ab04c">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">08<span>/18</span></bdi></p>
-      <h2>مول الخضرة</h2>
-      <p class="line">الكرّوسة، البلاصة، والمخزني</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/cart-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول الخضرة"><source src="media/cart.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول الخضرة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/cart-1-1600.webp" data-zoom aria-label="مول الخضرة، تصويرة 1: كبّر التصويرة"><img src="img/cart-1-640.webp" srcset="img/cart-1-640.webp 640w, img/cart-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الخضرة، تصويرة 1"></a><a class="shot" href="img/cart-2-1600.webp" data-zoom aria-label="مول الخضرة، تصويرة 2: كبّر التصويرة"><img src="img/cart-2-640.webp" srcset="img/cart-2-640.webp 640w, img/cart-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الخضرة، تصويرة 2"></a><a class="shot" href="img/cart-3-1600.webp" data-zoom aria-label="مول الخضرة، تصويرة 3: كبّر التصويرة"><img src="img/cart-3-640.webp" srcset="img/cart-3-640.webp 640w, img/cart-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الخضرة، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job" id="smuggler" style="--c:#9aa5a6">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">09<span>/18</span></bdi></p>
-      <h2>مول الكونطربوند</h2>
-      <p class="line">التيليفونات والحوايج من تحت الكونطوار</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/smuggler-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول الكونطربوند"><source src="media/smuggler.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول الكونطربوند"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/smuggler-1-1600.webp" data-zoom aria-label="مول الكونطربوند، تصويرة 1: كبّر التصويرة"><img src="img/smuggler-1-640.webp" srcset="img/smuggler-1-640.webp 640w, img/smuggler-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الكونطربوند، تصويرة 1"></a><a class="shot" href="img/smuggler-2-1600.webp" data-zoom aria-label="مول الكونطربوند، تصويرة 2: كبّر التصويرة"><img src="img/smuggler-2-640.webp" srcset="img/smuggler-2-640.webp 640w, img/smuggler-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الكونطربوند، تصويرة 2"></a><a class="shot" href="img/smuggler-3-1600.webp" data-zoom aria-label="مول الكونطربوند، تصويرة 3: كبّر التصويرة"><img src="img/smuggler-3-640.webp" srcset="img/smuggler-3-640.webp 640w, img/smuggler-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الكونطربوند، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job flip" id="lemon" style="--c:#f1c40f">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">10<span>/18</span></bdi></p>
-      <h2>مول عصير الليمون</h2>
-      <p class="line">فالصباح الليمون والقراعي، مع الثلاثة الكرّوسة</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/lemon-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول عصير الليمون"><source src="media/lemon.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول عصير الليمون"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/lemon-1-1600.webp" data-zoom aria-label="مول عصير الليمون، تصويرة 1: كبّر التصويرة"><img src="img/lemon-1-640.webp" srcset="img/lemon-1-640.webp 640w, img/lemon-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول عصير الليمون، تصويرة 1"></a><a class="shot" href="img/lemon-2-1600.webp" data-zoom aria-label="مول عصير الليمون، تصويرة 2: كبّر التصويرة"><img src="img/lemon-2-640.webp" srcset="img/lemon-2-640.webp 640w, img/lemon-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول عصير الليمون، تصويرة 2"></a><a class="shot" href="img/lemon-3-1600.webp" data-zoom aria-label="مول عصير الليمون، تصويرة 3: كبّر التصويرة"><img src="img/lemon-3-640.webp" srcset="img/lemon-3-640.webp 640w, img/lemon-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول عصير الليمون، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job" id="police" style="--c:#4f7fe0">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">11<span>/18</span></bdi></p>
-      <h2>البوليسي</h2>
-      <p class="line">كتوقف اللي خالفو، كتشد الشفارة وكتديهم للكوميسارية</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/police-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: البوليسي"><source src="media/police.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال البوليسي"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/police-1-1600.webp" data-zoom aria-label="البوليسي، تصويرة 1: كبّر التصويرة"><img src="img/police-1-640.webp" srcset="img/police-1-640.webp 640w, img/police-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="البوليسي، تصويرة 1"></a><a class="shot" href="img/police-2-1600.webp" data-zoom aria-label="البوليسي، تصويرة 2: كبّر التصويرة"><img src="img/police-2-640.webp" srcset="img/police-2-640.webp 640w, img/police-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="البوليسي، تصويرة 2"></a><a class="shot" href="img/police-3-1600.webp" data-zoom aria-label="البوليسي، تصويرة 3: كبّر التصويرة"><img src="img/police-3-640.webp" srcset="img/police-3-640.webp 640w, img/police-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="البوليسي، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job flip" id="mechanic" style="--c:#d9822b">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">12<span>/18</span></bdi></p>
-      <h2>مول الكراج</h2>
-      <p class="line">كيصلح ويغسل الطوموبيلات والموطورات… وشي خدمة بالسر</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/mechanic-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول الكراج"><source src="media/mechanic.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول الكراج"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/mechanic-1-1600.webp" data-zoom aria-label="مول الكراج، تصويرة 1: كبّر التصويرة"><img src="img/mechanic-1-640.webp" srcset="img/mechanic-1-640.webp 640w, img/mechanic-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الكراج، تصويرة 1"></a><a class="shot" href="img/mechanic-2-1600.webp" data-zoom aria-label="مول الكراج، تصويرة 2: كبّر التصويرة"><img src="img/mechanic-2-640.webp" srcset="img/mechanic-2-640.webp 640w, img/mechanic-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الكراج، تصويرة 2"></a><a class="shot" href="img/mechanic-3-1600.webp" data-zoom aria-label="مول الكراج، تصويرة 3: كبّر التصويرة"><img src="img/mechanic-3-640.webp" srcset="img/mechanic-3-640.webp 640w, img/mechanic-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الكراج، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job" id="sheep" style="--c:#b08a55">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">13<span>/18</span></bdi></p>
-      <h2>مول الحوالا</h2>
-      <p class="line">فندق الحوالا قبل العيد، الرحبة، الكسّابة… والشفّارة</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/sheep-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول الحوالا"><source src="media/sheep.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول الحوالا"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/sheep-1-1600.webp" data-zoom aria-label="مول الحوالا، تصويرة 1: كبّر التصويرة"><img src="img/sheep-1-640.webp" srcset="img/sheep-1-640.webp 640w, img/sheep-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الحوالا، تصويرة 1"></a><a class="shot" href="img/sheep-2-1600.webp" data-zoom aria-label="مول الحوالا، تصويرة 2: كبّر التصويرة"><img src="img/sheep-2-640.webp" srcset="img/sheep-2-640.webp 640w, img/sheep-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الحوالا، تصويرة 2"></a><a class="shot" href="img/sheep-3-1600.webp" data-zoom aria-label="مول الحوالا، تصويرة 3: كبّر التصويرة"><img src="img/sheep-3-640.webp" srcset="img/sheep-3-640.webp 640w, img/sheep-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الحوالا، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job flip" id="tuna" style="--c:#e09a3b">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">14<span>/18</span></bdi></p>
-      <h2>مول الطون</h2>
-      <p class="line">ساندويتشات الطون: كل كليان كيبغيها على حساب راسو… والقطوط</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/tuna-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول الطون"><source src="media/tuna.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول الطون"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/tuna-1-1600.webp" data-zoom aria-label="مول الطون، تصويرة 1: كبّر التصويرة"><img src="img/tuna-1-640.webp" srcset="img/tuna-1-640.webp 640w, img/tuna-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الطون، تصويرة 1"></a><a class="shot" href="img/tuna-2-1600.webp" data-zoom aria-label="مول الطون، تصويرة 2: كبّر التصويرة"><img src="img/tuna-2-640.webp" srcset="img/tuna-2-640.webp 640w, img/tuna-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الطون، تصويرة 2"></a><a class="shot" href="img/tuna-3-1600.webp" data-zoom aria-label="مول الطون، تصويرة 3: كبّر التصويرة"><img src="img/tuna-3-640.webp" srcset="img/tuna-3-640.webp 640w, img/tuna-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الطون، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job" id="truck" style="--c:#4d8fd6">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">15<span>/18</span></bdi></p>
-      <h2>شيفور الموك</h2>
-      <p class="line">السلعة بالجملة من الديبو للحوانت… الكريدي، الرجوع، والدراري فاللور</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/truck-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: شيفور الموك"><source src="media/truck.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال شيفور الموك"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/truck-1-1600.webp" data-zoom aria-label="شيفور الموك، تصويرة 1: كبّر التصويرة"><img src="img/truck-1-640.webp" srcset="img/truck-1-640.webp 640w, img/truck-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="شيفور الموك، تصويرة 1"></a><a class="shot" href="img/truck-2-1600.webp" data-zoom aria-label="شيفور الموك، تصويرة 2: كبّر التصويرة"><img src="img/truck-2-640.webp" srcset="img/truck-2-640.webp 640w, img/truck-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="شيفور الموك، تصويرة 2"></a><a class="shot" href="img/truck-3-1600.webp" data-zoom aria-label="شيفور الموك، تصويرة 3: كبّر التصويرة"><img src="img/truck-3-640.webp" srcset="img/truck-3-640.webp 640w, img/truck-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="شيفور الموك، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job flip" id="control" style="--c:#e0762a">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">16<span>/18</span></bdi></p>
-      <h2>كونترول الطوبيس</h2>
-      <p class="line">طلع للطوبيسات وشوف الوراق: 30 درهم للي ما قطعش، والكوميسارية للي ما بغاش</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/control-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: كونترول الطوبيس"><source src="media/control.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال كونترول الطوبيس"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/control-1-1600.webp" data-zoom aria-label="كونترول الطوبيس، تصويرة 1: كبّر التصويرة"><img src="img/control-1-640.webp" srcset="img/control-1-640.webp 640w, img/control-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="كونترول الطوبيس، تصويرة 1"></a><a class="shot" href="img/control-2-1600.webp" data-zoom aria-label="كونترول الطوبيس، تصويرة 2: كبّر التصويرة"><img src="img/control-2-640.webp" srcset="img/control-2-640.webp 640w, img/control-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="كونترول الطوبيس، تصويرة 2"></a><a class="shot" href="img/control-3-1600.webp" data-zoom aria-label="كونترول الطوبيس، تصويرة 3: كبّر التصويرة"><img src="img/control-3-640.webp" srcset="img/control-3-640.webp 640w, img/control-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="كونترول الطوبيس، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job" id="grand" style="--c:#c9a227">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">17<span>/18</span></bdi></p>
-      <h2>طاكسي كبير</h2>
-      <p class="line">خمسة ديال الناس لنفس البلاصة: الصف فالمحطة، واحد قدام وربعة اللور</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/grand-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: طاكسي كبير"><source src="media/grand.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال طاكسي كبير"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/grand-1-1600.webp" data-zoom aria-label="طاكسي كبير، تصويرة 1: كبّر التصويرة"><img src="img/grand-1-640.webp" srcset="img/grand-1-640.webp 640w, img/grand-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="طاكسي كبير، تصويرة 1"></a><a class="shot" href="img/grand-2-1600.webp" data-zoom aria-label="طاكسي كبير، تصويرة 2: كبّر التصويرة"><img src="img/grand-2-640.webp" srcset="img/grand-2-640.webp 640w, img/grand-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="طاكسي كبير، تصويرة 2"></a><a class="shot" href="img/grand-3-1600.webp" data-zoom aria-label="طاكسي كبير، تصويرة 3: كبّر التصويرة"><img src="img/grand-3-640.webp" srcset="img/grand-3-640.webp 640w, img/grand-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="طاكسي كبير، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<section class="job flip" id="hotel" style="--c:#b06fd0">
-  <div class="wrap">
-    <div class="job-text">
-      <p class="num" aria-hidden="true"><bdi dir="ltr">18<span>/18</span></bdi></p>
-      <h2>مول الأوتيل</h2>
-      <p class="line">كتستقبل الناس فالريسيبسيون: لاكارت، عقد الزواج، والساروت ديال البيت</p>
-    </div>
-    <div class="job-media">
-      <div class="clip"><video muted loop playsinline preload="none" poster="media/hotel-poster.jpg" width="1280" height="720" aria-label="فيديو من اللعبة: مول الأوتيل"><source src="media/hotel.mp4" type="video/mp4"></video><button class="clip-btn" type="button" aria-pressed="false" aria-label="شغّل الفيديو ديال مول الأوتيل"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
-      <div class="shots"><a class="shot" href="img/hotel-1-1600.webp" data-zoom aria-label="مول الأوتيل، تصويرة 1: كبّر التصويرة"><img src="img/hotel-1-640.webp" srcset="img/hotel-1-640.webp 640w, img/hotel-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الأوتيل، تصويرة 1"></a><a class="shot" href="img/hotel-2-1600.webp" data-zoom aria-label="مول الأوتيل، تصويرة 2: كبّر التصويرة"><img src="img/hotel-2-640.webp" srcset="img/hotel-2-640.webp 640w, img/hotel-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الأوتيل، تصويرة 2"></a><a class="shot" href="img/hotel-3-1600.webp" data-zoom aria-label="مول الأوتيل، تصويرة 3: كبّر التصويرة"><img src="img/hotel-3-640.webp" srcset="img/hotel-3-640.webp 640w, img/hotel-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="مول الأوتيل، تصويرة 3"></a></div>
-    </div>
-  </div>
-</section>
-<div class="zellige" aria-hidden="true"></div>
-
-<section class="screen city" id="city">
-  <div class="wrap">
-    <div class="head"><p class="kicker" dir="ltr">THE CITY</p><h2>مدينة كتعيش بوحدها</h2><ul class="facts"><li>الحوانت كيحلّو فالصباح وكيسدّو فالليل، والناس كيتمشّاو، كيتقضّاو وكيرجعو لديورهم.</li><li>طرامواي، طوبيسات، طاكسيات وطوموبيلات فالبولڤارات، الكورنيش، الدروبة والأوطوروت.</li><li>نهار وليل، شتا وطريق فازگة، وثلاثة ديال الراديوات.</li><li>الهدرة بالدارجة، والكتبة بالعربية، الفرنسية والإنجليزية.</li></ul></div>
-    <div class="mosaic"><a class="shot big" href="img/city-1-1600.webp" data-zoom aria-label="المدينة، تصويرة 1: كبّر التصويرة"><img src="img/city-1-640.webp" srcset="img/city-1-640.webp 640w, img/city-1-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="المدينة، تصويرة 1"></a><a class="shot big" href="img/city-2-1600.webp" data-zoom aria-label="المدينة، تصويرة 2: كبّر التصويرة"><img src="img/city-2-640.webp" srcset="img/city-2-640.webp 640w, img/city-2-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="المدينة، تصويرة 2"></a><a class="shot big" href="img/city-3-1600.webp" data-zoom aria-label="المدينة، تصويرة 3: كبّر التصويرة"><img src="img/city-3-640.webp" srcset="img/city-3-640.webp 640w, img/city-3-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="المدينة، تصويرة 3"></a><a class="shot big" href="img/city-4-1600.webp" data-zoom aria-label="المدينة، تصويرة 4: كبّر التصويرة"><img src="img/city-4-640.webp" srcset="img/city-4-640.webp 640w, img/city-4-1600.webp 1600w" sizes="(max-width: 760px) 33vw, 280px" width="640" height="360" loading="lazy" decoding="async" alt="المدينة، تصويرة 4"></a></div>
-  </div>
-</section>
-
-<section class="screen get" id="get">
-  <div class="wrap">
-    <div class="head"><p class="kicker" dir="ltr">DOWNLOAD</p><h2>حمّل Maroc Simulator</h2></div>
-    <div class="gets">
-      <article class="getcard">
-        <img src="img/city-1-1600.webp" srcset="img/city-1-640.webp 640w, img/city-1-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 680px" width="1600" height="900" loading="lazy" decoding="async" alt="اللعبة فالبيسي: المدينة والطوموبيلات فالنهار">
-        <div class="getbody">
-          <p class="kicker" dir="ltr">WINDOWS</p>
-          <h3>النسخة ديال البيسي</h3>
-          <ul class="facts"><li>فابور، وبلا حتى إشهار.</li><li>Windows 10 ولا 11 (64 بيت).</li><li>كتلعب بلا أنترنيت.</li><li>حل الزيب بـ Extract All، ومن بعد حل Play Maroc Simulator.</li></ul>
-          <a class="btn btn-red" href="https://github.com/ahmouchharit-collab/haritch-games/releases/download/marocsimulator-1.6/MarocSimulator-1.6-Windows.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg>حمّل للبيسي · <bdi dir="ltr">289 MB</bdi></a>
-          <p class="note">اللعبة ما موقّعاش بشهادة خالصة، داكشي علاش Windows يقدر يحذّر ملي تحلها. كليك على More info ومن بعد Run anyway.</p>
-        </div>
-      </article>
-      <article class="getcard">
-        <img src="img/phone-1-1280.webp" width="1280" height="720" loading="lazy" decoding="async" alt="اللعبة فالتيليفون: الأزرار ديال اللمس فوق الشاشة">
-        <div class="getbody">
-          <p class="kicker" dir="ltr">ANDROID</p>
-          <h3>جاية لـ Google Play</h3>
-          <ul class="facts"><li>فابور، فيها إشهارات، وبلا حتى شراء وسط اللعبة.</li><li>كتلعب بلا أنترنيت.</li><li>كل خدمة عندها السوفگارد ديالها فالتيليفون.</li><li>ثلاثة ديال المستويات ديال الگرافيك، واللعبة كتختار اللي يواتي تيليفونك.</li></ul>
-          <p class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v5.4l3.6 2.1-1 1.7L11 13.5V7z"/></svg>قريبا: النسخة ديال أندرويد فالمراجعة</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <p>&copy; 2026 HARIT CH · Maroc Simulator مصاوبة بـ Godot و Blender، بمساعدة الذكاء الاصطناعي.</p>
-    <p><a href="privacy.html">الخصوصية · Privacy</a> &nbsp;·&nbsp; <a href="licenses.txt">الرخص</a></p>
-  </div>
-</footer>
-
-<dialog class="zoom" aria-label="التصويرة كبيرة"><button type="button" aria-label="سدّ التصويرة">×</button><img src="" alt=""></dialog>
-<script>
-(function(){
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var clips = [].slice.call(document.querySelectorAll('.clip'));
-  function set(clip, on, byUser){
-    var v = clip.querySelector('video'), b = clip.querySelector('.clip-btn');
-    if (byUser) clip.dataset.user = on ? 'on' : 'off';
-    if (on) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause();
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('aria-label', (on ? 'وقّف' : 'شغّل') + ' الفيديو');
-  }
-  clips.forEach(function(clip){
-    clip.querySelector('.clip-btn').addEventListener('click', function(){ set(clip, clip.querySelector('video').paused, true); });
-  });
-  if ('IntersectionObserver' in window && !still) {
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(en){
-        var clip = en.target;
-        if (en.isIntersecting && en.intersectionRatio > .6) { if (clip.dataset.user !== 'off') set(clip, true); }
-        else set(clip, false);
-      });
-    }, {threshold:[0,.6]});
-    clips.forEach(function(c){ io.observe(c); });
-  }
-  var dlg = document.querySelector('dialog.zoom');
-  if (dlg && dlg.showModal) {
-    var big = dlg.querySelector('img');
-    document.addEventListener('click', function(ev){
-      var a = ev.target.closest && ev.target.closest('a[data-zoom]');
-      if (!a) return;
-      ev.preventDefault();
-      big.src = a.getAttribute('href'); big.alt = a.querySelector('img').alt;
-      dlg.showModal();
-    });
-    dlg.addEventListener('click', function(ev){ if (ev.target === dlg || ev.target.tagName === 'BUTTON') dlg.close(); });
-  }
-})();
-</script>
+  </a>
+</div>
+<section class="sec" id="diff"><div class="wrap">
+  <div class="head"><h2>الفرق بين الجوج</h2><p>ماشي نفس اللعبة. وحدة ديال التيليفون، ووحدة ديال البيسي.</p></div>
+  <table class="diff"><thead><tr><td></td><th scope="col"><bdi dir="ltr">Maroc Simulator</bdi></th><th scope="col"><bdi dir="ltr">MAROC 2.0</bdi></th></tr></thead><tbody><tr><th scope="row">الجهاز</th><td>تيليفون <bdi dir="ltr">Android 7</bdi> ولا جديد عليه</td><td>بيسي <bdi dir="ltr">Windows</bdi>، <bdi dir="ltr">DirectX 12</bdi></td></tr><tr><th scope="row">الثمن</th><td>فابور، فيها إشهار</td><td><bdi dir="ltr">$5</bdi>، بلا إشهار</td></tr><tr><th scope="row">فين كاينة</th><td><bdi dir="ltr">Google Play</bdi>، قريبا</td><td><bdi dir="ltr">itch.io</bdi></td></tr><tr><th scope="row">اللعب</th><td>20 خدمة، كل وحدة لعبة بوحدها وعندها السوفگارد ديالها</td><td>35 خدمة وسط قصة وحدة: ديور، طوموبيلات، محلات وقصر</td></tr><tr><th scope="row">الأنترنيت</th><td>كتلعب بلا أنترنيت</td><td>كتلعب بلا أنترنيت</td></tr><tr><th scope="row">اللغات</th><td>الدارجة، الفرنسية والإنجليزية</td><td>الدارجة، الفرنسية والإنجليزية</td></tr></tbody></table>
+</div></section></main>
+<footer><div class="wrap">
+  <p>&copy; 2026 HARIT CH. الألعاب تصاوبو بمساعدة الذكاء الاصطناعي.</p>
+  <nav aria-label="روابط أخرى"><a href="https://www.instagram.com/haritch_/"><bdi dir="ltr">Instagram</bdi></a><a href="privacy.html">الخصوصية</a><a href="licenses.txt">الرخص ديال <bdi dir="ltr">Maroc Simulator</bdi></a></nav>
+</div></footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
