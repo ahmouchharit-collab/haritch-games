@@ -66,13 +66,12 @@
   }
 
   /* the trailer is asked from YouTube only after a click */
-  var pl = $('.play');
-  if (pl) pl.addEventListener('click', function(){
+  $$('.play').forEach(function(pl){ pl.addEventListener('click', function(){
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + pl.dataset.yt + '?autoplay=1&rel=0'; f.title = 'التريلر ديال MAROC 2.0';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + pl.dataset.yt + '?autoplay=1&rel=0'; f.title = (pl.dataset.title || 'التريلر') + ' ديال MAROC 2.0';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
     pl.parentNode.replaceChildren(f); f.focus();
-  });
+  }); });
 
   var dlg = $('dialog.zoom');
   if (dlg && dlg.showModal) {
