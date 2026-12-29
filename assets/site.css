@@ -149,6 +149,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 22px}
 .play:hover{background:rgba(17,10,32,.05)}
 .play span{display:inline-flex;align-items:center;gap:12px;background:var(--cta);padding:16px 28px;border-radius:var(--r);font:700 18px/1.2 var(--disp)}
 .play svg{width:24px;height:24px;fill:currentColor}
+.t-sim .play{color:#fff;place-items:end center;padding-bottom:18px}
+.t-sim .play span{padding:12px 22px}
+.films figcaption bdi{white-space:nowrap}
 .road{display:flex;gap:10px;height:min(66vh,600px)}
 .step{position:relative;flex:1 1 0;min-width:0;border-radius:var(--r);overflow:hidden;isolation:isolate;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1)}
 .step img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
