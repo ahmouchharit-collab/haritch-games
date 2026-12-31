@@ -189,6 +189,11 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .specs dt{color:var(--muted)}
 .note{font-size:16px;color:var(--muted)}
 .buy .btn{justify-self:start}
+.demo-sec{background:var(--surface)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.demo-in{display:grid;gap:20px}
+.demo-pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.demo-pics img{display:block;width:100%;height:auto;border-radius:var(--r)}
 
 dialog.zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:92vh}
 dialog.zoom::backdrop{background:rgba(0,0,0,.88)}
@@ -206,7 +211,7 @@ dialog.zoom button{position:fixed;top:14px;inset-inline-end:14px;width:50px;heig
   .door-sim::before{background:linear-gradient(0deg,#6e1216 6%,rgba(110,18,22,.82) 40%,rgba(110,18,22,0) 72%),linear-gradient(270deg,#6e1216 17%,rgba(110,18,22,0) 52%)}
   .door-m2::before{background:linear-gradient(0deg,#1a0c35 6%,rgba(26,12,53,.82) 40%,rgba(26,12,53,0) 72%),linear-gradient(270deg,#1a0c35 26%,rgba(26,12,53,0) 60%)}
   .m2-hero .clip-btn{bottom:auto;top:18px}
-  .sim-top,.town,.buy,.getsim{grid-template-columns:1fr}
+  .sim-top,.town,.buy,.demo,.getsim{grid-template-columns:1fr}
   .panels{grid-template-columns:repeat(3,1fr)}.panels img{height:150px}
   .picker{grid-template-columns:1fr}
   .stage{top:var(--nav);z-index:5;background:var(--bg);padding-block:10px;gap:8px}
